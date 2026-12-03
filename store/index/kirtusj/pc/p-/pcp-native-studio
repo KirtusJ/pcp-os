@@ -1,0 +1,41 @@
+{
+  "pcp_index": 1,
+  "owner": "kirtusj",
+  "name": "pcp-native-studio",
+  "version": "0.1.0",
+  "kind": "application",
+  "commit": "2f012fe851bf7d2c3f4f9b7f0435d0390d8423d2",
+  "files": [
+    {
+      "path": "store/apps/pcp-native-studio/dist/pcp-native-studio-0.1.0.zip",
+      "size": 1015374,
+      "sha256": "6652ffc1bda5571b1e5d415dfb00d17a2d36de93f77d5a9eb02d7eda72102250"
+    },
+    {
+      "path": "store/apps/pcp-native-studio/paint/paint.elf",
+      "size": 157680,
+      "sha256": "da26152776595c7eb44b27535d18f7839838b3d8fb59d85095d0ea25e4c19853"
+    },
+    {
+      "path": "store/apps/pcp-native-studio/paint/source.zip",
+      "size": 171176,
+      "sha256": "bbe9dd27cf48ce2d71d99b7722941acce24bce5eeb4369eabd60996a810040e2"
+    },
+    {
+      "path": "store/apps/pcp-native-studio/vector/svgproof.elf",
+      "size": 153976,
+      "sha256": "40019ddaac54bb66f46615f2845b96135157ae4ab3fc2836d74b48d13243c9b3"
+    },
+    {
+      "path": "store/apps/pcp-native-studio/vector/svgproof-source.zip",
+      "size": 61386,
+      "sha256": "87774259378d4528268bab4ed39ba95ba5311ca5633cd36f26da5a727e485ce2"
+    }
+  ],
+  "capabilities": [
+    "console",
+    "display",
+    "keys"
+  ],
+  "withdrawn": false
+}

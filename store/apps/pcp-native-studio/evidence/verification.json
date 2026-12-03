@@ -1,0 +1,121 @@
+{
+  "source_commit": "2f012fe851bf7d2c3f4f9b7f0435d0390d8423d2",
+  "package_sha256": "6652ffc1bda5571b1e5d415dfb00d17a2d36de93f77d5a9eb02d7eda72102250",
+  "bytes": 1015374,
+  "release": "0.1.0",
+  "model_free_daily_driver_iso_sha256": "2e76936c78dccb2c269c898651f839b18dd9319b33a3d02b21f501325a741ab3",
+  "runtime": "QEMU x86-64 UEFI on Windows",
+  "store_verifier": {
+    "accepted": [
+      "Verified kirtusj/night-post 0.3.0 (2 files)",
+      "Verified kirtusj/bellweather-harbor 1.0.0 (2 files)",
+      "Verified kirtusj/gullpost-express 1.0.0 (1 files)",
+      "Verified kirtusj/gullpost-express-64 0.1.1 (31 files)",
+      "Verified kirtusj/sunspur-rally 0.1.0 (1 files)",
+      "Verified kirtusj/flux-rink 0.1.0 (1 files)",
+      "Verified kirtusj/heliograph 0.1.0 (1 files)",
+      "Verified kirtusj/pcp-native-studio 0.1.0 (5 files)",
+      "Verified kirtusj/keyrook 0.1.0 (1 files)",
+      "Verified kirtusj/mockingbird 0.3.1 (3 files)",
+      "Verified kirtusj/parrots-all-the-way-down 0.1.0 (1 files)"
+    ],
+    "altered_package_rejected": true
+  },
+  "portable_zip_rebuilt_from_pinned_git_blobs": true,
+  "paint_editable_and_png_reopened_byte_identically": true,
+  "press_pdf_matches_approved_spot_control": true,
+  "sessions": {
+    "combined": {
+      "boot": {
+        "measured": true,
+        "long_mode": true,
+        "passed_lines": 71,
+        "framebuffer": [
+          1920,
+          1080
+        ]
+      },
+      "kernel_measurement": "52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550",
+      "media_sha256": "e8e4b732577d38cfa9e6794ba45d52ee0dfbeb6ad80d7664ceaf35f5b6a04a24",
+      "exports": [
+        {
+          "file": "render-01.png",
+          "bytes": 3219,
+          "sha256": "91ad55c2adf902f3719ed84dfd8580db8b7abd1b05ba8537e4dd8ae59e20c156",
+          "guest_sha256_checked": true
+        },
+        {
+          "file": "painting-01.png",
+          "bytes": 1720780,
+          "sha256": "9f0febff81908e4d488b312a0d09d3614703d4305bd1571c2dcfae15ed5e8d52",
+          "guest_length_checked": true,
+          "guest_save_number": 1
+        },
+        {
+          "file": "painting-01.dat",
+          "bytes": 307,
+          "sha256": "e054a475ff93a4b695500969150ef5e807d207cbe534cf2be9c047c083126fb4",
+          "guest_length_checked": true,
+          "guest_save_number": 1
+        }
+      ]
+    },
+    "press": {
+      "boot": {
+        "measured": true,
+        "long_mode": true,
+        "passed_lines": 71,
+        "framebuffer": [
+          1920,
+          1080
+        ]
+      },
+      "kernel_measurement": "52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550",
+      "media_sha256": "769dcae8f8320a3888885deb296b6b03e7aafd3ac80d52e52ca7e3cd78bf99c7",
+      "exports": [
+        {
+          "file": "press-01.pdf",
+          "bytes": 1381,
+          "sha256": "f9c8eb738e23e8a1dcedfd23a773d4badece1ae0197183b576ebf2bd35889dc1",
+          "guest_sha256_checked": true
+        },
+        {
+          "file": "render-01.png",
+          "bytes": 17892,
+          "sha256": "e47d0755e4751eaea8a0992d60819bf19c2cdbb81ac4ef672e640223edb82a57",
+          "guest_sha256_checked": true
+        }
+      ]
+    },
+    "reopen": {
+      "boot": {
+        "measured": true,
+        "long_mode": true,
+        "passed_lines": 71,
+        "framebuffer": [
+          1920,
+          1080
+        ]
+      },
+      "kernel_measurement": "52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550",
+      "media_sha256": "743e524ec42e1310e6a3aa2cf263003204d459c5c6322a99a7b0d5c3a1dcb259",
+      "exports": [
+        {
+          "file": "painting-01.png",
+          "bytes": 1720780,
+          "sha256": "9f0febff81908e4d488b312a0d09d3614703d4305bd1571c2dcfae15ed5e8d52",
+          "guest_length_checked": true,
+          "guest_save_number": 1
+        },
+        {
+          "file": "painting-01.dat",
+          "bytes": 307,
+          "sha256": "e054a475ff93a4b695500969150ef5e807d207cbe534cf2be9c047c083126fb4",
+          "guest_length_checked": true,
+          "guest_save_number": 1
+        }
+      ]
+    }
+  },
+  "limits": "The tests used the supplied control documents under emulation. They cover the named editing, recovery and export paths."
+}

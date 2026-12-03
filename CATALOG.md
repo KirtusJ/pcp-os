@@ -67,6 +67,7 @@ Every entry at the top of the repository, and every folder one level down in the
 | `os-docs/tailorbird-stop` | Regression: Tailorbird Stop and cold readback. | not determined |
 | `os-docs/working` | Working records of the tidying (issue 368): which branches were removed, with their tips. | no |
 | `store/apps` | Store applications. | not determined |
+| `store/apps/pcp-native-studio` | [Native Studio](store/apps/pcp-native-studio/), the Paint and SVGProof guest workstation, controls, source packages and UEFI launcher. | no |
 | `store/art` | Pictures used by the Store pages. | not determined |
 | `store/engines` | Store engines (Heliograph). | not determined |
 | `store/games` | Store games with their builds and evidence. | not determined |
