@@ -1,0 +1,6 @@
+* -text
+*.py text eol=lf
+*.md text eol=lf
+*.zip binary
+*.elf binary
+*.efi binary

@@ -1,0 +1,1 @@
+[{"settle":0.25},{"capture":"desktop"},{"key":"ret"},{"capture":"programs"},{"key":"ret"},{"wait":"SVGPROOF READY","timeout":150},{"capture":"original"},{"key":"e"},{"wait":"SVGPROOF READY","timeout":150},{"capture":"edited"}]

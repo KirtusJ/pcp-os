@@ -29,6 +29,17 @@ const PACKAGES: &[(&str, &str, &[&str])] = &[
     ("games", "sunspur-rally", &["dist/sunspur.elf"]),
     ("games", "flux-rink", &["dist/fluxrink.elf"]),
     ("engines", "heliograph", &["dist/heliograph.elf"]),
+    (
+        "apps",
+        "pcp-native-studio",
+        &[
+            "dist/pcp-native-studio-0.1.0.zip",
+            "paint/paint.elf",
+            "paint/source.zip",
+            "vector/svgproof.elf",
+            "vector/svgproof-source.zip",
+        ],
+    ),
     ("apps", "keyrook", &["dist/keyrook.elf"]),
     (
         "apps",

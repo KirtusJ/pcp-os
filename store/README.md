@@ -4,6 +4,7 @@
 | --- | --- |
 | Run a Science, Mathematics, Statistics, Engineering or review instrument | [Host instrument catalog and CLI/MCP examples](instruments/README.md) |
 | Manage recursive jobs and admissions | [Parrots all the way Down](apps/parrots-all-the-way-down/) · native help desk, hosted worker launcher and machine commands |
+| Paint in layers or proof an SVG in the native guest | [PCP OS Native Studio](apps/pcp-native-studio/) · [Portable workstation](apps/pcp-native-studio/dist/pcp-native-studio-0.1.0.zip) |
 | Get a packaged application or verify its files | [Package index](#package-index) |
 | Write and edit a temporary note | [Mockingbird](../apps/mockingbird/README.md) · [Windows VM ZIP](apps/mockingbird/dist/mockingbird-0.3.1-windows-vm.zip) |
 | Train agents on toy ciphers or split a challenge across workers | [Keyrook native arena and hosted tools](apps/keyrook/) |
@@ -56,6 +57,7 @@ The Store uses the repository's `pcpos-pkg` application entry format. Files in a
 
 | Application | Listing |
 | --- | --- |
+| `kirtusj/pcp-native-studio` | [Studio package entry](index/kirtusj/pc/p-/pcp-native-studio) · [Paint and SVGProof workstation](apps/pcp-native-studio/) · [Boot, export and package checks](apps/pcp-native-studio/evidence/verification.json) |
 | `kirtusj/mockingbird` | [0.3.1 package entry](index/kirtusj/mo/ck/mockingbird) · [Native ELF](apps/mockingbird/dist/mockingbird.elf) · [Font notice](../apps/mockingbird/brand/Source-Sans-LICENSE.txt) · [Portable Windows VM](apps/mockingbird/dist/mockingbird-0.3.1-windows-vm.zip) |
 | `kirtusj/keyrook` | [Native cryptography arena](index/kirtusj/ke/yr/keyrook) · [Worker protocol](apps/keyrook/#external-workers) |
 | `kirtusj/night-post` | [Package entry](index/kirtusj/ni/gh/night-post) |

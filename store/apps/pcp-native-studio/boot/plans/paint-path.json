@@ -1,0 +1,83 @@
+[
+  {
+    "settle": 0.3
+  },
+  {
+    "key": "ret"
+  },
+  {
+    "key": "ret"
+  },
+  {
+    "wait": "PAINT READY",
+    "timeout": 180
+  },
+  {
+    "key": "a"
+  },
+  {
+    "key": "right"
+  },
+  {
+    "key": "right"
+  },
+  {
+    "key": "right"
+  },
+  {
+    "key": "right"
+  },
+  {
+    "key": "up"
+  },
+  {
+    "key": "up"
+  },
+  {
+    "key": "up"
+  },
+  {
+    "key": "a"
+  },
+  {
+    "key": "right"
+  },
+  {
+    "key": "right"
+  },
+  {
+    "key": "right"
+  },
+  {
+    "key": "right"
+  },
+  {
+    "key": "right"
+  },
+  {
+    "key": "right"
+  },
+  {
+    "key": "down"
+  },
+  {
+    "key": "down"
+  },
+  {
+    "key": "a"
+  },
+  {
+    "wait": "PAINT EDIT stroke=6",
+    "timeout": 180
+  },
+  {
+    "key": "s"
+  },
+  {
+    "wait": "PAINT SAVED 1",
+    "timeout": 180
+  },
+  {
+    "capture": "custom_curve"
+  }
+]
