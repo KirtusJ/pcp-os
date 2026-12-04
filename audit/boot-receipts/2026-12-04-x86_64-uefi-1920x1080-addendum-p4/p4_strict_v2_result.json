@@ -1,0 +1,23 @@
+{
+ "predicates": {
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S4": true
+ },
+ "controls_as_expected": {
+  "nonflat_last_pixel_pass": true,
+  "minus_one_byte_refuse": true,
+  "plus_one_byte_refuse": true,
+  "plus_one_byte_S4_refuse": true,
+  "magic_P60_refuse": true,
+  "maxval_65535_refuse": true,
+  "flat_refuse": true,
+  "two_images_refuse": true,
+  "wrong_pin_refuse": true
+ },
+ "bytes_read": 6220817,
+ "read_request": 6220818,
+ "all": true,
+ "python": "3.13.18"
+}
