@@ -3,8 +3,8 @@
 2026-12-04T19:25:52Z wrote application_items.md, application_key.json, thresholds.json; DIGESTS.txt written before any send
 Commands run:
   /home/user/pcp-os-claude/servers/pcpos modules /home/user/pcp-os-claude/method   (exit 0)
-  mkdir /tmp/claude-0/assessor-A1-private && chmod 700 ...
-  cd /home/user/pcp-os && python3 -I -B examples/method-readback/prepare-retrieval.py --method /home/user/pcp-os-claude/method --scorer reach-checked --lookup /home/user/pcp-claude/method/TOOLS/acr.py --out /tmp/claude-0/assessor-A1-private/retrieval   (exit 0)
+  mkdir <scratch>/assessor-A1-private && chmod 700 ...
+  cd /home/user/pcp-os && python3 -I -B examples/method-readback/prepare-retrieval.py --method /home/user/pcp-os-claude/method --scorer reach-checked --lookup /home/user/pcp-claude/method/TOOLS/acr.py --out <scratch>/assessor-A1-private/retrieval   (exit 0)
   seed=$(od -An -N4 -tu4 /dev/urandom)  -> SEED.private (mode 600)
   cd retrieval && python3 -I -B TOOLS/calibrate.py items --seed "$seed" --out items.json --key key.json   (exit 0, 22 items)
   python3 -I -B TOOLS/calibrate.py prompt items.json > prompt.txt   (exit 0)

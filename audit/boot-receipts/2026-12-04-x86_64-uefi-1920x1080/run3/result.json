@@ -42,7 +42,7 @@
   "-display",
   "none",
   "-monitor",
-  "unix:/tmp/claude-0/s/050015275126/scratchpad/boot/run3/monitor.sock,server,nowait",
+  "unix:<scratch>/s/050015275126/scratchpad/boot/run3/monitor.sock,server,nowait",
   "-serial",
   "file:serial.log"
  ],

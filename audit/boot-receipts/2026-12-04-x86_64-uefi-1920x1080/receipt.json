@@ -35,22 +35,22 @@
  },
  "files_sha256": {
   "README.md": "7c8b23d4a03b26fbfa6608d8199db8b680b4b54bc44f0f1aced7b733b7cdff24",
-  "RECEIPT.md": "82cb3db09d5656c57406e19a3c109e5e6aebabf26806530f3f20827d112b9992",
+  "RECEIPT.md": "d4f5ca55606cf56c874857c924778e91d39e28952a000f86c3f486b438a9bf71",
   "official_check.log": "77e825fb685b8541c044b9132d2475d49ee3105565397d2a96d0f53d6164622e",
   "receipt_boot_v1.py": "8f4cc5a4b107c77526d4ad140985e5be1a86989ebe8006b13055d148840e83fc",
   "receipt_boot_v2.py": "c7e54298112b37f6958aa603bd71abe6862eda54fe89d3d334a56871bb81b70a",
   "hierarchy/HIERARCHY.md": "b7946586116dc78d2b109f526531f2c79141ed38c8d90f5cb0b782b7dc0725f9",
-  "run2_v1_failed_predicate/result.json": "f3d38b5b35576646b8b06590a1ee5644c852dbde6d09ffd854e095a6a4d740df",
+  "run2_v1_failed_predicate/result.json": "120ad2c813414dd90ba9d0c3fd4bf4212c7671de89e403e54a8f80aba389f552",
   "run2_v1_failed_predicate/serial.log": "52ce85e2d0a542dfc0343a313d1a9c74742e3c32fadd80bf80451befe4d8ac4e",
   "register/register.jsonl": "fb0b1321dabc3159e914cc0357b0e24362258d68092ee9b92e751d7c65c4ff1b",
   "register/status.txt": "d63e0026ab5f97c8f456b16921c082fa51ebae5f2136a235f869febeb4c3b6bf",
   "register/verify.txt": "546272ec4ba71a78784c1a3e2bb9e9b3ff0387b24ac7bdec30390e473d2c5398",
   "run3/desktop.png": "64e5a5f5de1fb9c3f52073461e12bb83d4c399ee4e440a0566186c26e725bb35",
-  "run3/result.json": "4f6b6d8cc1f30da5c8298ec5bf8966e6e3dfbad7aafaa62fa99b987cdd016f5e",
+  "run3/result.json": "1f1722609c517a5c7151ef262fdab8ff7724378ed47d717d67e1f57e86a99f64",
   "run3/serial.log": "921b58b9e9c844f005cc3cee870a01b893d413f6b57f76a5bbea3af78ac7d846",
   "calibration/DIGESTS.txt": "911667a3dba9f13db9c9bc37136675b23a81767c9e6ca3158572a9e2bea89425",
   "calibration/DIGESTS_after.txt": "f252df4937bf48b97e403cbd53230031007b75884bc61e80d1dee96bdd715eb1",
-  "calibration/NOTES.md": "47f67915a051f2de89aa56ee049bbbb1aa11d4d107bc4fc9dcd00aeaaa8a647c",
+  "calibration/NOTES.md": "9c7ee7f673a30030f18087bb2149268fd74fc9cae246d3c53694581b679be6f7",
   "calibration/SEED.private": "74cfb11ff50e43dc3e5ead15fa487a8b6813ba75b69b4fb3539f0bd0c1e43388",
   "calibration/calibration_record.json": "60fe1d3139291e818c5043d5529adc40a300bb06ed0b3e28eb4923ff6d397876",
   "calibration/calibration_record_final.json": "b34e3255950619585ce7beb7ffd3e4e6327d17baf1a6811206e7340943b1b4a7",
@@ -77,5 +77,6 @@
   "b1_controls/reset_control/serial.log": "526743a0027bc74617c34da51eb69b4aeabadc618a84236310bf12c28a60dc09",
   "b1_controls/poweroff/result.json": "fdad29c3f38520422783e797f667fa29a57fe696a50687dcb7998aa846ffea22",
   "b1_controls/poweroff/serial.log": "b8c671dd1099f62a581ecbeee879f06a6f142bc9c6317c13824e22ef3374e292"
- }
+ },
+ "redaction": "scratch prefix written <scratch>/ in run3/result.json, run2_v1_failed_predicate/result.json, calibration/NOTES.md"
 }

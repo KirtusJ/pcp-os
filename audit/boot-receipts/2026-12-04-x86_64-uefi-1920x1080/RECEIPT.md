@@ -40,3 +40,5 @@
 6. **No independent review.** Every agent is from the same model family, so their agreement reduces exposure; it is not independent review.
 
 A pass is a fact about these files and this run. It authenticates no one and certifies nothing.
+
+**Redaction.** In `run3/result.json`, `run2_v1_failed_predicate/result.json` and `calibration/NOTES.md`, the session's scratch directory prefix is written `<scratch>/` (repository rule K4). No other byte was changed, and the serial logs and screendumps are untouched.
