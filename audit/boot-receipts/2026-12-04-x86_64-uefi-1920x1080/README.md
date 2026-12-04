@@ -1,6 +1,6 @@
 # Boot receipt: PCP OS model-free x86-64 UEFI ISO at 1920x1080, 4 December 2026
 
-**Status: evidence filed; final receipt (`RECEIPT.md`, `receipt.json`) and calibration record follow in the next commit.**
+**Status: final.** Read `RECEIPT.md`; `receipt.json` holds every file's SHA-256.
 
 | Item | Value |
 |---|---|
