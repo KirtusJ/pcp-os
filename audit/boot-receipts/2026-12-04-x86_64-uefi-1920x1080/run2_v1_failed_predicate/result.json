@@ -1,0 +1,66 @@
+{
+ "predicates": {
+  "P1": true,
+  "P3": true,
+  "P4": true,
+  "P5": true,
+  "P2": true,
+  "P6": true
+ },
+ "image_json": {
+  "profile": "model-free",
+  "archive": "pcp-os-x86_64-uefi-model-free.zip",
+  "filename": "pcp-os-x86_64-uefi-model-free.iso",
+  "bytes": 70440960,
+  "sha256": "2e76936c78dccb2c269c898651f839b18dd9319b33a3d02b21f501325a741ab3",
+  "inputs_sha256": "92e14abcdd51fcda2d1de46e6d5ca19cbb98a8a9e4c8e8bde7e70243acf42459",
+  "kernel_measurement": "52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550"
+ },
+ "iso_sha256": "2e76936c78dccb2c269c898651f839b18dd9319b33a3d02b21f501325a741ab3",
+ "iso_bytes": 70440960,
+ "qemu_command": [
+  "qemu-system-x86_64",
+  "-machine",
+  "q35",
+  "-accel",
+  "tcg",
+  "-cpu",
+  "max",
+  "-m",
+  "1024",
+  "-drive",
+  "if=pflash,unit=0,format=raw,readonly=on,file=code.fd",
+  "-drive",
+  "if=pflash,unit=1,format=raw,file=vars.fd",
+  "-drive",
+  "media=cdrom,format=raw,readonly=on,file=desktop.iso",
+  "-boot",
+  "order=d",
+  "-nic",
+  "none",
+  "-no-reboot",
+  "-display",
+  "none",
+  "-monitor",
+  "unix:/tmp/claude-0/s/050015275126/scratchpad/boot/run2/monitor.sock,server,nowait",
+  "-serial",
+  "file:serial.log"
+ ],
+ "qemu_version": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+ "ovmf_code_sha256": "ad23261d43116abc3747d59a7837fbf578c9586a8993f4eeba064cd07eccb083",
+ "desktop_line": "desktop: 1920x1080 at 1x UI scale",
+ "seconds_to_desktop": 3.61,
+ "screendump": {
+  "width": 1920,
+  "height": 1080,
+  "sha256": "502f29e29ae07394c7f378629b868b713d03aceec1df256efbf2e68983366189",
+  "flat": false
+ },
+ "qemu_exit": 0,
+ "seconds_total": 13.22,
+ "kernel_pass_lines": 0,
+ "kernel_summary_lines": [
+  "ALL SELF-TESTS PASS. Present: user mode and preemptive processes; programs loaded from the loader's files; a display, a keyboard, sound and music where the machine has ones this kernel drives. Not present: storage that outlasts power, a mouse, network, a second processor."
+ ],
+ "serial_sha256": "76169e54478fd83ca6db754156d64787b5c2d54d0c28d192270b3e28b5b6e8fe"
+}
