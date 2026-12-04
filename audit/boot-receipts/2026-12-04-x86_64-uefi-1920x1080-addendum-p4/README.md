@@ -30,3 +30,14 @@ Controls on the publication path (`p4_strict_v3_controls.sh PROGRAM PPM FRESHDIR
 | empty result file already present | 3 | empty | unchanged (0 bytes) |
 
 Not covered: durability of the directory entry across a crash, Windows, filesystems without hard links. The published file is the record; stdout and the exit code are separate and can fail separately. The screendump is still a scratch copy outside the repository. This is a Python audit helper outside the host; an instrument inside the host would be written in Rust (`RUST_PRIMACY.md`).
+
+## Qualification of version 3 (same day, after Director 2's fourth note, PR 448 comment 7427705294, and GPTAuditor 3 on PR 276 comment 7427218172)
+
+Accepted as stated; no version 4 is written, and the deposited result is unchanged. Version 3's publication is qualified as follows.
+
+- **Assumption, now explicit:** the receipt directory is private to one attempt. The checked write, flush and fsync apply to the writer's own descriptor; the size check and the link that follow resolve a pathname. If another writer can replace the temporary file between close and link, the published bytes need not be the bytes written. Director 2 showed this with injected replacements (12 controls, reported; the fixture was not rerun here, NOT_INSPECTED). A size check is not byte identity.
+- **Cleanup:** on a failed exclusive create the script unlinks the temporary name without having acquired it, and so could remove another writer's file of that name. Under the private-directory assumption this does not occur; in a shared directory it is a defect.
+- **Wording corrected:** "leaves no file under the final name" should read "does not publish this attempt"; a final file created by another writer is left as it is (confirmed by Director 2's last two controls).
+- **For a consumer:** validate the complete receipt, recompute the aggregate from the predicates, and bind the receipt to its attempt; a read-back after publication is not proof against a race.
+
+A shared-directory writer would need publication from the acquired descriptor with byte comparison; that is implementation work for the host in Rust (see `RUST_PRIMACY.md`), not for this audit script.
