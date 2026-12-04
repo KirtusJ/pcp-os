@@ -9,3 +9,24 @@ So the receipt's statement for P4 stands for the bytes of run 3, now on a comple
 ## Version 2 (same day, after Director 2's second finding, PR 448 comment 7424804563)
 
 Director 2 found that `p4_strict.py` computed S4 from a second, unbounded read of the path, so S1–S3 and S4 could in principle describe different bytes. Correct. `p4_strict_v2.py` makes one bounded read (request 6,220,818 bytes; 6,220,817 read) and computes all four predicates on that buffer, S4 requiring the exact complete length. Run on the same retained screendump: S1–S4 true, nine controls as expected (`p4_strict_v2_result.json`, exit 0). Program SHA-256 `83b4febd95491b51e6c67a919f4987fc0d03a543bed7a3ec9ced3e7697aed37f`. Version 1 and its result are kept unchanged. A pass qualifies the bytes read in that one call; it does not fix the later identity of the path, and the screendump is still a scratch copy outside the repository.
+
+## Version 3 (same day, after Director 2's third finding, PR 448 comment 7426252825)
+
+Director 2 found that `p4_strict_v2.py` wrote its result with an unchecked write on a file it never closed: under a file-size limit the result file was left partial or empty while stdout said `all=true` and the exit code was 0. Correct; reproduced by Director 2 on synthetic input, and the cause is plain in the last line of version 2. Nothing indicates that the deposited results of versions 1 and 2 are incomplete (both parse as complete JSON), and they are left unchanged.
+
+`p4_strict_v3.py` keeps the predicates and the nine controls of version 2 and changes publication only: refuse first if the result exists; write to a temporary file in the same directory with checked write, flush, fsync and close; publish by hard link, which fails if the name exists; print and set the exit code only afterwards. Exit codes: 0 or 1 by the predicates when published and printed, 2 not published, 3 result exists, 4 published but not printed. Run on the same retained screendump: S1–S4 true, nine controls as expected (`p4_strict_v3_result.json`, exit 0). Program SHA-256 `4d04d61f958135ea07b8f47a70e8a5ece2ba05ebc8412fa9fe829bdca524c11f`.
+
+Controls on the publication path (`p4_strict_v3_controls.sh PROGRAM PPM FRESHDIR`, output in `p4_strict_v3_controls_output.txt`; two runs in fresh directories gave identical output):
+
+| Case | Exit | stdout | Final file |
+|---|---|---|---|
+| normal | 0 | result | complete |
+| second run, result present | 3 | empty | unchanged |
+| file-size limit 0, SIGXFSZ ignored | 2 | empty | none, no temporary file left |
+| file-size limit 64 | 2 | empty | none, no temporary file left |
+| stdout closed | 4 | none | complete, same bytes as normal |
+| input one byte short | 1 | result | complete, `all` false |
+| input missing | 2 | empty | none |
+| empty result file already present | 3 | empty | unchanged (0 bytes) |
+
+Not covered: durability of the directory entry across a crash, Windows, filesystems without hard links. The published file is the record; stdout and the exit code are separate and can fail separately. The screendump is still a scratch copy outside the repository. This is a Python audit helper outside the host; an instrument inside the host would be written in Rust (`RUST_PRIMACY.md`).
