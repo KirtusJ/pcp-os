@@ -2896,8 +2896,11 @@ fn main() {
             }
             let input = match Value::parse(args.get(2).map(|s| s.as_str()).unwrap_or("{}").as_bytes()) {
                 Ok(v) => v,
-                Err(_) => {
-                    eprintln!("pcpos: the input is not JSON");
+                Err(reason) => {
+                    match reason {
+                        ParseError::NotAnInteger(_) => eprintln!("pcpos: instrument input contains non-integer number syntax (fraction or exponent); JSON numbers must be signed 64-bit integers. Use quoted decimals in text-valued fields (e.g. \"3.48\")."),
+                        _ => eprintln!("pcpos: the input is not accepted as strict record JSON ({reason:?})"),
+                    }
                     exit(2);
                 }
             };
