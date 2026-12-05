@@ -1,0 +1,72 @@
+the kernel opens its own register and records the native method by measurement
+the running image measures as the value the loader named
+a register written by the Python implementation verifies to the same head
+the register of the research-baseline exercise verifies to the same head
+one changed byte in an earlier event is refused
+an incomplete final line is refused
+the kernel appends events and its own register verifies
+an event with a malformed time or an undefined authority is refused and nothing is written
+a derived capability has the same rights or fewer, and revocation reaches everything derived
+the draft compact record form round-trips every event
+every state machine is a complete, well-formed table, equal to the published tables
+from every running state an integrity fault leads to SAFE, and SAFE is left only by stopping
+a task becomes DONE only from EXITED by a verified result
+the native ACR guards replay the scenario register (82 events, every kind) without a problem
+no combination of roles hands a model or a program the means to start ACR use, administer or change the system
+revoking a grant takes back what was handed on from it, in every holder
+no memory is both writable and executable
+code is executable and not writable
+read-only data is neither writable nor executable
+data is writable and not executable
+address zero is not mapped, nor anything below the image
+what is mapped is the kernel image, the loader's files read-only, and frame memory that is never executable; nothing else, each at its own address, none of it for user mode
+every further protection the processor offers is on
+a frame is handed out to one holder, comes back zeroed, cannot be given back twice, and memory outside the pool is not a frame
+the kernel's heap gives each holder its own block and uses freed blocks again instead of new memory
+a write to kernel code is refused by the processor
+a write to read-only data is refused by the processor
+executing an instruction that lies in writable data is refused by the processor
+a read near address zero is refused by the processor
+control: a write to ordinary data is allowed, so the probe can tell the difference
+a write to the interrupt table is refused by the processor
+a write to the segment table and task state segment is refused by the processor
+a read of the page below each of the six stacks is refused by the processor
+memory the kernel does not use is not mapped: the text display, the low mebibyte, what lies above the frame memory, and where devices are
+frame memory is writable by the kernel and an instruction in it is refused by the processor
+the timer interrupts and the tick count advances
+a task not heard from within its quiet limit is LOST at the next sweep; one that reports is not; a claimed result that differs is FAILED
+the system is OPERATIONAL after a verification that passed, and only then
+an event the guards refuse leaves the register unchanged
+a program runs in user mode in its own address space, writes through a system call and exits; the kernel kept what it wrote
+a program that yields is resumed where it left off, three times
+two programs that never yield are each preempted by the timer, at least three times, and each finishes
+each of the two wrote its own number at the same address and found it unchanged: their memory is separate
+a program's read of kernel memory is refused by the processor and ends that program only
+a program's write to kernel memory is refused by the processor
+an instruction reserved to the kernel is refused in user mode
+a program reaches no device port
+a program cannot execute its own writable data
+a program that exhausts its stack meets the absent page below it and is ended
+a system call that names kernel memory, unmapped memory or an impossible length is refused, and so is an undefined call
+a program without a capability for the console cannot write to it
+a program that never yields and never ends is stopped by the kernel when its budget is spent
+in every address space a program reaches three pages, none both writable and executable, no kernel page, and the page below its stack is absent
+no page of memory belongs to two processes
+after all of it the kernel is in its own address space and its code and read-only data measure as before
+every process is a task in the kernel's register: six DONE by the kernel's own reading of the output, six FAILED, one STOPPED
+a task is not DONE on a claim: completion that names no result in the record is refused
+the kernel's device mappings account for exactly the display and elapsed clock in use
+rejected batch returns the frames of every member
+rejected batch returns the frames of every member
+rejected batch returns the frames of every member
+the stop key ends a program that never yields, long before its budget
+a program the person stopped is STOPPED in the kernel's task table, as it is in what the kernel observed of it
+a program that sleeps 50 ms observes its full deadline and a successful return
+a program waiting in a read of the keyboard is woken by each key's interrupt and reads the keys in order: it idled until the first and exited 0 on the third
+the stop key ends a program that is asleep (for the longest sleep accepted: its deadline does not overflow) at once, and all its memory comes back
+the stop key ends a program that waits in a read of the keyboard; it had read Ctrl and Alt and was never handed Delete; all its memory comes back
+a stop key pressed before a program is started does not stop it
+a program under a name of 32 bytes is admitted and runs to its end
+a program under a name of 33 bytes is refused admission as a task
+a program that cannot be admitted as a task leaves no memory behind: as many frames are free after as before
+the kernel's register of its own start, verification and stop verifies and replays without a problem
