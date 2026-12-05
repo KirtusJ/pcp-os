@@ -9,6 +9,7 @@ fn historical_serial_only_positive() {
     let r = check_serial(HIST).expect("historical fixture must satisfy serial predicates only");
     assert_eq!(r.passed,72);
     assert_eq!(r.sha256,sha256_hex(HIST));
+    assert_eq!(r.sha256,"921b58b9e9c844f005cc3cee870a01b893d413f6b57f76a5bbea3af78ac7d846");
 }
 
 fn mutate_serial(from:&str,to:&str) {
