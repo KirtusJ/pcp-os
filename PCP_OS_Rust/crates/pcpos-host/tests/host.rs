@@ -1163,6 +1163,59 @@ fn a_mistyped_digest_claim_cannot_be_recorded_as_a_passing_check() {
 }
 
 #[test]
+fn instrument_cli_distinguishes_number_profile_refusals_from_other_parse_errors() {
+    let root = dir("instrument-json-diagnostic");
+    let run = |input: &str| {
+        let output = pcpos(&root).args(["instrument", "statistics.grim", input]).output().unwrap();
+        let stdout = String::from_utf8(output.stdout).unwrap();
+        let stderr = String::from_utf8(output.stderr).unwrap();
+        (output.status.code(), stdout, stderr)
+    };
+
+    // Valid JSON number forms that are deliberately not in the strict record profile.
+    // Even a numerically integral exponent/fraction is refused, not silently coerced.
+    for input in [
+        r#"{"mean":3.48,"n":25}"#,
+        r#"{"mean":-3.48,"n":25}"#,
+        r#"{"mean":"3.48","n":25.0}"#,
+        r#"{"mean":"3.48","n":25e0}"#,
+        r#"{"mean":"3.48","n":25E+0}"#,
+    ] {
+        let (code, stdout, stderr) = run(input);
+        assert_eq!(code, Some(2), "{input}: {stdout} {stderr}");
+        assert!(stdout.is_empty(), "{input}: {stdout}");
+        assert!(stderr.contains("non-integer number syntax (fraction or exponent)")
+            && stderr.contains("quoted decimals in text-valued fields")
+            && !stderr.contains("the input is not JSON"), "{input}: {stderr}");
+    }
+
+    // The parser's other refusal reasons must not be relabelled as decimal input.
+    for (input, reason) in [
+        (r#"{"mean":,"n":25}"#, "UnexpectedByte"),
+        (r#"{"mean":"3.48","n":25,"n":25}"#, "DuplicateKey"),
+        (r#"{"mean":"3.48","n":9223372036854775808}"#, "BadInteger"),
+    ] {
+        let (code, stdout, stderr) = run(input);
+        assert_eq!(code, Some(2), "{input}: {stdout} {stderr}");
+        assert!(stdout.is_empty(), "{input}: {stdout}");
+        assert!(stderr.contains("not accepted as strict record JSON")
+            && stderr.contains(reason)
+            && !stderr.contains("non-integer number syntax"), "{input}: {stderr}");
+    }
+
+    // Quoted decimals preserve precision. Computed agreement and disagreement keep exits 0 and 1.
+    for (input, expected, marker) in [
+        (r#"{"mean":"3.48","n":25}"#, 0, "CAN ARISE: from a count of 87"),
+        (r#"{"mean":"3.48","n":2}"#, 1, "CANNOT ARISE"),
+    ] {
+        let (code, stdout, stderr) = run(input);
+        assert_eq!(code, Some(expected), "{input}: {stdout} {stderr}");
+        assert!(stdout.contains(marker) && stderr.is_empty(), "{input}: {stdout} {stderr}");
+    }
+    let _ = fs::remove_dir_all(&root);
+}
+
+#[test]
 fn an_instrument_is_run_by_the_program_and_recorded_as_a_check_it_ran() {
     let root = in_use("instrument");
     let n = kinds(&root).len();
