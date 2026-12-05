@@ -1,0 +1,11 @@
+[package]
+name = "pcpos-boot-verifier"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Independent audit tool: do not change the release workspace or lockfile.
+[workspace]
+
+[dependencies]
+pcpos-core = { path = "../../crates/pcpos-core" }
