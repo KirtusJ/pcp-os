@@ -1,0 +1,8 @@
+{
+ "desktop": true,
+ "status_before": "fo status\u001b[K\r\nVM status: running\r\n(qemu)",
+ "qemu_exit": "timeout (\u001b[D\u001b[D\u001b[D\u001b[D\u001b[D\u001b[Dinfo status\u001b[K\r\nVM status: running\r\n(qemu))",
+ "bdsdxe_starting_count": 2,
+ "seconds": 68.75,
+ "Q1": false
+}

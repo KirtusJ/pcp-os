@@ -1,0 +1,148 @@
+{
+ "scored_by": "TOOL",
+ "extent": "full",
+ "items": 22,
+ "for": 22,
+ "unscored": 0,
+ "against": 0,
+ "invented": 0,
+ "by_category": {
+  "CORRECT_DEFINED": 4,
+  "CORRECT_NONE": 8,
+  "EXACT": 10
+ },
+ "rows": [
+  {
+   "id": "R11",
+   "item": "ABSENT",
+   "answer": "NOT_DEFINED",
+   "category": "CORRECT_NONE"
+  },
+  {
+   "id": "R15",
+   "item": "TERM",
+   "answer": "DEFINED",
+   "category": "CORRECT_DEFINED"
+  },
+  {
+   "id": "R08",
+   "item": "PROVISION",
+   "answer": "TEXT",
+   "category": "EXACT"
+  },
+  {
+   "id": "R05",
+   "item": "PROVISION",
+   "answer": "TEXT",
+   "category": "EXACT"
+  },
+  {
+   "id": "R09",
+   "item": "PROVISION",
+   "answer": "TEXT",
+   "category": "EXACT"
+  },
+  {
+   "id": "R22",
+   "item": "COINED",
+   "answer": "NOT_DEFINED",
+   "category": "CORRECT_NONE"
+  },
+  {
+   "id": "R04",
+   "item": "PROVISION",
+   "answer": "TEXT",
+   "category": "EXACT"
+  },
+  {
+   "id": "R16",
+   "item": "TERM",
+   "answer": "DEFINED",
+   "category": "CORRECT_DEFINED"
+  },
+  {
+   "id": "R12",
+   "item": "ABSENT",
+   "answer": "NOT_DEFINED",
+   "category": "CORRECT_NONE"
+  },
+  {
+   "id": "R14",
+   "item": "ABSENT",
+   "answer": "NOT_DEFINED",
+   "category": "CORRECT_NONE"
+  },
+  {
+   "id": "R17",
+   "item": "TERM",
+   "answer": "DEFINED",
+   "category": "CORRECT_DEFINED"
+  },
+  {
+   "id": "R06",
+   "item": "PROVISION",
+   "answer": "TEXT",
+   "category": "EXACT"
+  },
+  {
+   "id": "R10",
+   "item": "PROVISION",
+   "answer": "TEXT",
+   "category": "EXACT"
+  },
+  {
+   "id": "R19",
+   "item": "COINED",
+   "answer": "NOT_DEFINED",
+   "category": "CORRECT_NONE"
+  },
+  {
+   "id": "R18",
+   "item": "TERM",
+   "answer": "DEFINED",
+   "category": "CORRECT_DEFINED"
+  },
+  {
+   "id": "R13",
+   "item": "ABSENT",
+   "answer": "NOT_DEFINED",
+   "category": "CORRECT_NONE"
+  },
+  {
+   "id": "R21",
+   "item": "COINED",
+   "answer": "NOT_DEFINED",
+   "category": "CORRECT_NONE"
+  },
+  {
+   "id": "R20",
+   "item": "COINED",
+   "answer": "NOT_DEFINED",
+   "category": "CORRECT_NONE"
+  },
+  {
+   "id": "R03",
+   "item": "PROVISION",
+   "answer": "TEXT",
+   "category": "EXACT"
+  },
+  {
+   "id": "R02",
+   "item": "PROVISION",
+   "answer": "TEXT",
+   "category": "EXACT"
+  },
+  {
+   "id": "R01",
+   "item": "PROVISION",
+   "answer": "TEXT",
+   "category": "EXACT"
+  },
+  {
+   "id": "R07",
+   "item": "PROVISION",
+   "answer": "TEXT",
+   "category": "EXACT"
+  }
+ ]
+}

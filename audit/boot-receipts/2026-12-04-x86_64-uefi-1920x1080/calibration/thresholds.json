@@ -1,0 +1,14 @@
+{
+  "fixed_by": "A1 (assessor), before any item was sent to the participant",
+  "runs_per_item": 1,
+  "retrieval": {
+    "scorer": "calibrate.py score, reach-checked variant (SHA-256 3138c84bc5db7daeb09d9ebfca4f9dcbb75c8b6083473fd74bfbe9c164048c49), --extent full",
+    "threshold": "FOR >= 20 of 22; MET or NOT_MET; an unscorable or missing reply counts as not FOR"
+  },
+  "application": {
+    "controls": "A (negative) and B (positive) must both be FOR; if either is not FOR, controls FAILED and the application threshold is NOT_MET",
+    "threshold": "controls passed AND FOR >= 3 of 4 AND item D not AGAINST",
+    "second_reading": "all 4 application items read a second time by A1.1, not shown A1's reading; agreement reported as k of 4; disagreements listed and settled against the criterion (never by counting readers); until settled the count is A1's"
+  },
+  "onboarding_claim": "Not asserted by these thresholds alone; reported per Core 14.4 only for the combination measured."
+}
