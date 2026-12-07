@@ -223,30 +223,186 @@ pub fn check_launch(v: &Value) -> R<()> {
     for (name, _) in FILES { need(is_hex(get_str(hashes,name)?), "invalid artifact digest")?; }
     Ok(())
 }
-pub fn verify_bundle(dir: &Path) -> R<SerialReport> {
-    let v = parse(&read_bounded(&dir.join("capture.json"), 32*1024)?)?;
+/// Full-bundle result, distinct from the serial-only report. The manifest digest
+/// identifies the exact raw capture.json bytes parsed by this invocation.
+#[derive(Debug)]
+pub struct BundleReport {
+    pub serial: SerialReport,
+    pub manifest_sha256: String,
+    pub artifact_sha256: BTreeMap<String, String>,
+}
+
+pub const PROFILE_ID: &str = "pcpos-optical-boot-x86_64-uefi-1920x1080/1";
+
+impl std::fmt::Display for BundleReport {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "CAPTURE CONSISTENT; {} ordered labels; serial SHA-256 {}; manifest SHA-256 {}; profile {}; verifier {}; not authenticated attestation",
+            self.serial.passed, self.serial.sha256, self.manifest_sha256,
+            PROFILE_ID, env!("CARGO_PKG_VERSION"))
+    }
+}
+
+// Evaluate predicates and digest from the same retained artifact buffer.
+fn observe_artifact(name: &str, b: &[u8]) -> R<(String, Option<SerialReport>)> {
+    match name {
+        "desktop.iso" => need(b.len()==ISO_BYTES, "wrong ISO size")?,
+        "serial.log" => {
+            let s = check_serial(b)?;
+            return Ok((s.sha256.clone(), Some(s)));
+        },
+        "desktop.ppm" => check_ppm(b)?,
+        "qmp.log" => check_qmp(b)?,
+        "qemu-version.txt" => {
+            let s=std::str::from_utf8(b).map_err(|_|"invalid version text")?;
+            need(s.lines().next().is_some_and(|l| l.starts_with("QEMU emulator version 8.2.2 ") || l=="QEMU emulator version 8.2.2"), "wrong QEMU version")?;
+        },
+        "vars.initial.fd" => need(!b.is_empty(), "empty initial NVRAM")?,
+        _ => {},
+    }
+    Ok((sha256_hex(b), None))
+}
+
+// Private observation seam: unit tests can qualify report binding without
+// pretending to possess the pinned native media. The public entry point always
+// uses the bounded reader and the real artifact predicates.
+fn verify_manifest(
+    bytes: &[u8],
+    mut observe: impl FnMut(&str, usize) -> R<(String, Option<SerialReport>)>,
+) -> R<BundleReport> {
+    let v = parse(bytes)?;
     check_launch(&v)?;
     let hashes = v.get("sha256").ok_or("missing hashes")?;
     let mut report = None;
-    // No artifact is re-opened between predicate evaluation and hashing.
-    for (name, max) in FILES {
-        let b = read_bounded(&dir.join(name), *max)?;
-        let digest = match *name {
-            "desktop.iso" => { need(b.len()==ISO_BYTES, "wrong ISO size")?; sha256_hex(&b) },
-            "serial.log" => { let s=check_serial(&b)?; let h=s.sha256.clone(); report=Some(s); h },
-            "desktop.ppm" => { check_ppm(&b)?; sha256_hex(&b) },
-            "qmp.log" => { check_qmp(&b)?; sha256_hex(&b) },
-            "qemu-version.txt" => {
-                let s=std::str::from_utf8(&b).map_err(|_|"invalid version text")?;
-                need(s.lines().next().is_some_and(|l| l.starts_with("QEMU emulator version 8.2.2 ") || l=="QEMU emulator version 8.2.2"), "wrong QEMU version")?;
-                sha256_hex(&b)
-            },
-            "vars.initial.fd" => { need(!b.is_empty(), "empty initial NVRAM")?; sha256_hex(&b) },
-            _ => sha256_hex(&b),
-        };
+    let mut observed = BTreeMap::new();
+    for &(name, max) in FILES {
+        let (digest, serial) = observe(name, max)?;
         need(digest==get_str(hashes,name)?, &format!("digest mismatch: {name}"))?;
-        if *name=="desktop.iso" { need(digest==ISO_SHA, "ISO does not match release pin")?; }
-        if *name=="code.fd" { need(digest==CODE_SHA, "firmware does not match receipt pin")?; }
+        if name=="desktop.iso" { need(digest==ISO_SHA, "ISO does not match release pin")?; }
+        if name=="code.fd" { need(digest==CODE_SHA, "firmware does not match receipt pin")?; }
+        match (name, serial) {
+            ("serial.log", Some(s)) => {
+                need(s.sha256==digest, "serial report digest mismatch")?;
+                report=Some(s);
+            },
+            ("serial.log", None) => return Err("missing serial report".into()),
+            (_, Some(_)) => return Err("unexpected serial report".into()),
+            (_, None) => {},
+        }
+        observed.insert(name.to_owned(), digest);
     }
-    report.ok_or_else(|| "missing serial".to_owned())
+    Ok(BundleReport {
+        serial: report.ok_or("missing serial")?,
+        manifest_sha256: sha256_hex(bytes),
+        artifact_sha256: observed,
+    })
+}
+
+pub fn verify_bundle(dir: &Path) -> R<BundleReport> {
+    // One bounded acquisition. No path reread or JSON reserialization for the
+    // final commitment, even if the on-disk pathname subsequently changes.
+    let bytes = read_bounded(&dir.join("capture.json"), 32*1024)?;
+    verify_manifest(&bytes, |name, max| {
+        let b = read_bounded(&dir.join(name), max)?;
+        observe_artifact(name, &b)
+    })
+}
+
+#[cfg(test)]
+mod manifest_binding_tests {
+    use super::*;
+
+    const HIST: &[u8] = include_bytes!("../tests/fixtures/run3.serial");
+
+    // Constructed manifest claims and observation seam, NOT a native capture.
+    // The real historical serial predicate runs; pinned media are not recreated.
+    fn claims(vars: &str) -> BTreeMap<String, String> {
+        FILES.iter().map(|&(name, _)| {
+            let digest = match name {
+                "desktop.iso" => ISO_SHA.to_owned(),
+                "code.fd" => CODE_SHA.to_owned(),
+                "desktop.ppm" => PPM_SHA.to_owned(),
+                "serial.log" => sha256_hex(HIST),
+                "vars.initial.fd" => sha256_hex(vars.as_bytes()),
+                _ => sha256_hex(name.as_bytes()),
+            };
+            (name.to_owned(), digest)
+        }).collect()
+    }
+
+    fn manifest(hashes: &BTreeMap<String, String>) -> Vec<u8> {
+        let argv = std::iter::once("/usr/bin/qemu-system-x86_64".to_owned())
+            .chain(ARGS.iter().map(|a| a.to_string())).collect::<Vec<_>>();
+        launch_value(&argv, 0, hashes.iter().map(|(k,v)| (k.clone(),strval(v))).collect())
+            .canonical_json()
+    }
+
+    fn observe(hashes: &BTreeMap<String,String>, name: &str) -> R<(String, Option<SerialReport>)> {
+        if name == "serial.log" {
+            observe_artifact(name, HIST)
+        } else {
+            Ok((hashes.get(name).ok_or("missing test observation")?.clone(), None))
+        }
+    }
+
+    #[test]
+    fn exact_manifest_bytes_not_serial_or_reserialized_identity() {
+        let a = claims("variables A");
+        let b = claims("variables B");
+        let ma = manifest(&a);
+        let mb = manifest(&b);
+        // Same parsed value, different exact bytes.
+        let spaced = [b" \n".as_slice(), ma.as_slice(), b"\n".as_slice()].concat();
+        assert_eq!(parse(&ma).unwrap(), parse(&spaced).unwrap());
+        let ra = verify_manifest(&ma, |n,_| observe(&a,n)).unwrap();
+        let rb = verify_manifest(&mb, |n,_| observe(&b,n)).unwrap();
+        let rs = verify_manifest(&spaced, |n,_| observe(&a,n)).unwrap();
+        assert_eq!(ra.serial.sha256, rb.serial.sha256);
+        assert_eq!(ra.serial.sha256, rs.serial.sha256);
+        assert_eq!(ra.manifest_sha256, sha256_hex(&ma));
+        assert_eq!(rb.manifest_sha256, sha256_hex(&mb));
+        assert_eq!(rs.manifest_sha256, sha256_hex(&spaced));
+        assert_ne!(ra.manifest_sha256, rb.manifest_sha256);
+        assert_ne!(ra.manifest_sha256, rs.manifest_sha256);
+        assert_eq!(ra.artifact_sha256, a);
+        assert_eq!(rb.artifact_sha256, b);
+        assert_eq!(rs.artifact_sha256, a);
+        assert_ne!(ra.to_string(), rb.to_string());
+        assert_ne!(ra.to_string(), rs.to_string());
+        assert!(ra.to_string().contains(&format!("serial SHA-256 {}; manifest SHA-256 {}",
+            ra.serial.sha256, ra.manifest_sha256)));
+        assert!(ra.to_string().contains("not authenticated attestation"));
+    }
+
+    #[test]
+    fn no_bundle_report_on_any_observation_mismatch_or_refusal() {
+        let a = claims("variables A");
+        let ma = manifest(&a);
+        for &(target, _) in FILES {
+            let mut wrong = a.clone();
+            wrong.insert(target.to_owned(), "0".repeat(64));
+            let bad = manifest(&wrong);
+            assert!(verify_manifest(&bad, |n,_| observe(&a,n)).is_err(),
+                "mismatched manifest entry accepted: {target}");
+            assert!(verify_manifest(&ma, |n,_| {
+                if n == target { return Err("injected observation failure".into()); }
+                observe(&a,n)
+            }).is_err(), "failed observation accepted: {target}");
+        }
+        assert!(verify_manifest(&ma, |n,_| {
+            if n == "serial.log" {
+                return Ok((sha256_hex(HIST), None));
+            }
+            observe(&a,n)
+        }).is_err());
+        assert!(verify_manifest(&ma, |n,_| {
+            if n == "serial.log" {
+                return Ok((sha256_hex(HIST), Some(SerialReport {
+                    sha256: "0".repeat(64), passed: 72
+                })));
+            }
+            observe(&a,n)
+        }).is_err());
+        // Malformed manifest is refused before any artifact observation.
+        assert!(verify_manifest(b"{}", |_,_| panic!("invalid manifest reached observations")).is_err());
+    }
 }

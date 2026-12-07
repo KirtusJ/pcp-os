@@ -16,7 +16,7 @@ fn run() -> Result<(), String> {
         }
         Some("verify") if a.len()==3 => {
             let r=verify_bundle(Path::new(&a[2]))?;
-            println!("CAPTURE CONSISTENT; {} labels; serial SHA-256 {}; not authenticated attestation",r.passed,r.sha256);
+            println!("{r}");
             Ok(())
         }
         #[cfg(unix)]

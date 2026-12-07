@@ -179,7 +179,6 @@ pub fn capture(out:&Path,iso:&Path,code:&Path,vars:&Path,qemu:&Path)->R<()> {
     let manifest=launch_value(&argv,i64::from(rc),hashes);
     save(&out.join("capture.json"),&manifest.canonical_json())?;
     let result=verify_bundle(&out)?;
-    println!("CAPTURE CONSISTENT; {} ordered labels; SHA-256 {}; not authenticated attestation",
-        result.passed,result.sha256);
+    println!("{result}");
     Ok(())
 }

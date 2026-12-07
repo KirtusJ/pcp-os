@@ -65,7 +65,7 @@ never reuse or promote it. No capture runs during CI or unit tests.
 | P5 | Exact allowed launch arguments; QMP greeting, matching capability/continue/screendump/F10/Enter acknowledgements, one RESUME, guest SHUTDOWN reason, EOF during capture and exit 0. Any reset/extra event is refused |
 | P6 | Complete LF-terminated serial, reject fatal stop, failed summary, SAFE/fail/skip indicators; unique terminal summary after register and clean census |
 | P7 | All 72 exact source-derived pass records in order (including three repeated batch labels); no substitutions, omissions or duplicates |
-| Digest | Evaluate the final retained serial from one bounded byte buffer; bind the artifacts to the capture manifest |
+| Digest | Evaluate each retained artifact from one bounded byte buffer; return the raw SHA-256 of the exact parsed manifest and the seven matched observed artifact digests |
 
 The strict QMP grammar allows only the two possible continue/RESUME orderings;
 other event sequences are HOLD until inspected, not automatically normalized.
@@ -73,6 +73,28 @@ Historical HMP receipts lack required QMP evidence and must not pass full
 `verify`. `serial` prints **SERIAL CONSISTENT ONLY**. `verify` prints
 **CAPTURE CONSISTENT**, not an authenticated assertion. Any refusal returns
 nonzero. No existing release claim or receipt is modified.
+
+### Result identity
+
+Both `verify` and `capture` print the same successful `BundleReport` format:
+ordered label count, explicitly labeled serial SHA-256, manifest SHA-256,
+profile ID (`pcpos-optical-boot-x86_64-uefi-1920x1080/1`) and verifier package
+version. The library report also exposes all seven matched observed artifact
+digests. The manifest hash is SHA-256 of the exact bounded `capture.json` byte
+buffer parsed for this invocation, not a reserialization or a later path read.
+Even JSON whitespace changes alter that identity. A consumer relying on a
+particular manifest must compare the reported manifest digest to the expected
+raw digest; serial equality alone is insufficient. Pin the verifier source or
+binary identity separately: the printed package version is not a build digest.
+`serial` remains a distinct `SerialReport` and never emits a manifest digest.
+There is no change to the on-disk capture schema. Failure returns no successful
+bundle report; preserve failed inputs and their disposition separately.
+
+Binding regression tests use the real retained serial and constructed manifest
+claims/observations to check logical and byte-representation substitutions and
+refusal propagation. They do not simulate successful QEMU boot evidence or replace
+production media, QMP, launch or serial predicates. A passing digest does not
+authenticate an origin or prove capture freshness.
 
 ## Trust boundary and remaining gates
 
