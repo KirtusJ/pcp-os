@@ -1,6 +1,6 @@
 # Native Store launcher
 
-The launcher is Rust. The recursion help desk, games and Heliograph lab execute as freestanding Rust guests inside PCP OS. These Store releases have no browser player. QEMU, Rust and the [kernel build prerequisites](../../PCP_OS_Rust/crates/pcpos-kernel/README.md) are needed for a source checkout.
+The launcher is Rust. The recursion help desk, games, Heliograph lab and Relief field viewer execute as freestanding Rust guests inside PCP OS. These Store releases have no browser player. QEMU, Rust and the [kernel build prerequisites](../../PCP_OS_Rust/crates/pcpos-kernel/README.md) are needed for a source checkout.
 
 From the repository root, build a stock kernel, then choose a guest. The launcher needs the ELF32 converted image emitted by the kernel's build script. A previously measured PCP OS 0.3.1 ELF32 can also be supplied. `PCPOS_QEMU` may specify an absolute QEMU executable.
 
@@ -9,7 +9,7 @@ sh PCP_OS_Rust/crates/pcpos-kernel/run.sh build
 cargo run --locked --release --manifest-path store/native/Cargo.toml -- PCP_OS_Rust/crates/pcpos-kernel/target/pcpos-kernel.elf32 sunspur
 ```
 
-Use `parrots-all-the-way-down` for the [recursion help desk](../apps/parrots-all-the-way-down/). Use `gullpost` for the 2D courier or `gull64` for Lighthouse Island. Use `fluxrink` for the rink or `heliograph` for the rendering lab. Press Enter at the OS menu. Escape returns from each program and P at the OS menu powers down. The launcher loads the versioned Store ELF, measures the kernel's code and read-only pages, requests 32 MiB of VGA memory for Heliograph's resolution ladder and gives QEMU short module names.
+Use `parrots-all-the-way-down` for the [recursion help desk](../apps/parrots-all-the-way-down/). Use `gullpost` for the 2D courier or `gull64` for Lighthouse Island. Use `fluxrink` for the rink or `heliograph` for the rendering lab. Use `relief` for the [scientific field renderer](../engines/relief/). On the current desktop, press Enter on Programs, then Enter on the loaded executable. Escape returns from the viewer. On the current desktop, leave Programs with Escape, then press F10 and Enter to power down. The launcher loads the versioned Store ELF, measures the kernel's code and read-only pages, requests 32 MiB of VGA memory for Heliograph's resolution ladder and gives QEMU short module names.
 
 ## Linked Flux Rink
 
@@ -30,6 +30,8 @@ cargo run --locked --release --manifest-path store/native/Cargo.toml -- flux-ker
 The host listens only on 127.0.0.1. The optional kernel grant binds the guest's complete ELF SHA-256 to COM2. The verification console stays on COM1. Ordinary launches leave the cable ungranted. Either process can be closed independently.
 
 ## Guest source builds
+
+For Relief follow its [dedicated guest build and test instructions](../engines/relief/#build-or-reuse). It uses the guest feature and includes a separate host exporter.
 
 From the individual guest directory, use Rust 1.91.1 or compatible with the bare-metal target installed. The committed linker script and Cargo configuration apply when building from that directory. Set `BIN` to `sunspur`, `fluxrink` or `heliograph`. The games depend on the neighbouring Heliograph and guest support crates, so keep the repository layout.
 

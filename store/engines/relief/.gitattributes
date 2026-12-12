@@ -1,0 +1,11 @@
+*.bin binary
+*.elf binary
+*.zip binary
+*.png binary
+*.csv text eol=lf
+*.rs text eol=lf
+*.ld text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+*.py text eol=lf
+*.md text eol=lf

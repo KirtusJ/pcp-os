@@ -1,0 +1,12 @@
+{
+  "numerator": 37042057003483,
+  "denominator": 288230376151711744,
+  "upper": 0.00012851545176482612,
+  "worst_step": [
+    119,
+    195457209245
+  ],
+  "path_sha256": "fe914e2eded751d8bc05c64c0307fe6c70e7bead780ca3a13e0f7039ae0be898",
+  "endpoint": "1a13f62d00379a485d89e824f14f68aef17f8de07311bafb2507db107e6c0f39",
+  "evolution": "a350294ac8f8fe99d26aa587f14de57000f8a58e3f26bbf9003d561f79cc6b95"
+}
