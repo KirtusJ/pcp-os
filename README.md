@@ -46,6 +46,8 @@ The [Doom game archive](store/games/doom-collection/README.md) holds five standa
 
 **Heliograph** is a Rust 3D software renderer with an interactive material lab, used by Flux Rink. [Engine, native lab and benchmarks](store/engines/heliograph/) · [Package](store/index/kirtusj/he/li/heliograph) (`kirtusj/heliograph`) · [Native Store launcher](store/native/README.md)
 
+**Relief** renders scientific fields from computed amplitudes. Step through a two-mode oscillator, inspect full-resolution tiles or use the Rust library to export a 4K scene. [Engine and replay guide](store/engines/relief/) · [Package](store/index/kirtusj/re/li/relief) (`kirtusj/relief`) · [Source and replay kit](store/engines/relief/dist/relief-0.1.0.zip)
+
 ## Built-in apps
 
 These instruments ship in the Rust host. Run `pcpos instrument list` to see what your binary contains. The [instrument guide](store/instruments/README.md) lists inputs and shows how to run the same check from a terminal or an MCP client.

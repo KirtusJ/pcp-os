@@ -69,7 +69,7 @@ Every entry at the top of the repository, and every folder one level down in the
 | `store/apps` | Store applications. | not determined |
 | `store/apps/pcp-native-studio` | [Native Studio](store/apps/pcp-native-studio/), the Paint and SVGProof guest workstation, controls, source packages and UEFI launcher. | no |
 | `store/art` | Pictures used by the Store pages. | not determined |
-| `store/engines` | Store engines (Heliograph). | not determined |
+| `store/engines` | Heliograph for 3D materials and Relief for scientific fields, each with a native viewer. | not determined |
 | `store/games` | Store games with their builds and evidence. | not determined |
 | `store/index` | The Store's package index. | not determined |
 | `store/instruments` | Notes on instruments that ship in the Rust host. | not determined |

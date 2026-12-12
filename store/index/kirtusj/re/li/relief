@@ -1,0 +1,26 @@
+{
+  "pcp_index": 1,
+  "owner": "kirtusj",
+  "name": "relief",
+  "version": "0.1.0",
+  "kind": "application",
+  "commit": "3c413e8261119189112ff6cbb714263901bab479",
+  "files": [
+    {
+      "path": "store/engines/relief/dist/relief.elf",
+      "size": 5505848,
+      "sha256": "db329ee659e1a8f09054f31a2df5de6f9dfde94e5a60f7d0ec8f554342da0c5a"
+    },
+    {
+      "path": "store/engines/relief/dist/relief-0.1.0.zip",
+      "size": 2076956,
+      "sha256": "d860c94d3a0c5023b0c5d05666074d11c5a1827fd1b58c3580770608f068b2fd"
+    }
+  ],
+  "capabilities": [
+    "console",
+    "display",
+    "keys"
+  ],
+  "withdrawn": false
+}

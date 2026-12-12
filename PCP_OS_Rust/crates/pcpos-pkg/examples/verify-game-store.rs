@@ -30,6 +30,11 @@ const PACKAGES: &[(&str, &str, &[&str])] = &[
     ("games", "flux-rink", &["dist/fluxrink.elf"]),
     ("engines", "heliograph", &["dist/heliograph.elf"]),
     (
+        "engines",
+        "relief",
+        &["dist/relief.elf", "dist/relief-0.1.0.zip"],
+    ),
+    (
         "apps",
         "pcp-native-studio",
         &[

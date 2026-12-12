@@ -4,6 +4,7 @@
 | --- | --- |
 | Run a Science, Mathematics, Statistics, Engineering or review instrument | [Host instrument catalog and CLI/MCP examples](instruments/README.md) |
 | Manage recursive jobs and admissions | [Parrots all the way Down](apps/parrots-all-the-way-down/) · native help desk, hosted worker launcher and machine commands |
+| Render a simulated field or export 4K tiles | [Relief engine and viewer](engines/relief/) · [Source and replay kit](engines/relief/dist/relief-0.1.0.zip) |
 | Paint in layers or proof an SVG in the native guest | [PCP OS Native Studio](apps/pcp-native-studio/) · [Portable workstation](apps/pcp-native-studio/dist/pcp-native-studio-0.1.0.zip) |
 | Get a packaged application or verify its files | [Package index](#package-index) |
 | Write and edit a temporary note | [Mockingbird](../apps/mockingbird/README.md) · [Windows VM ZIP](apps/mockingbird/dist/mockingbird-0.3.1-windows-vm.zip) |
@@ -34,8 +35,9 @@ For the five standalone PCP OS Doom bundles, see the [Doom game archive](games/d
 | Games · multiplayer sports | [Flux Rink](games/flux-rink/) | Two-player 3D prototype. Stock kernel for shared keyboard; optional cable kernel for linked guests. | [Package](index/kirtusj/fl/ux/flux-rink) |
 | Applications · worker supervision | [Parrots all the way Down](apps/parrots-all-the-way-down/) | Native queue with parentage, limits and branch cancellation. Hosted source includes a process launcher. | [Package](index/kirtusj/pa/rr/parrots-all-the-way-down) |
 | Engines · 3D rendering | [Heliograph](engines/heliograph/) | Reusable Rust renderer and a native material and performance lab. | [Package](index/kirtusj/he/li/heliograph) |
+| Engines · scientific fields | [Relief](engines/relief/) | Reusable Rust field renderer, a native two-mode oscillator viewer and 4K export. | [Package](index/kirtusj/re/li/relief) |
 
-Use the [native Store launcher](native/README.md) for these entries. The engine's installable artifact is its lab ELF; the renderer crate lives alongside it in the pinned source tree.
+Use the [native Store launcher](native/README.md) for these entries. Both rendering engines have a native viewer ELF and a Rust crate in the pinned source tree. Relief also includes a standalone source and replay kit.
 
 <a id="play-both-on-pcp-os"></a>
 
@@ -68,6 +70,7 @@ The Store uses the repository's `pcpos-pkg` application entry format. Files in a
 | `kirtusj/flux-rink` | [Native multiplayer game](index/kirtusj/fl/ux/flux-rink) |
 | `kirtusj/parrots-all-the-way-down` | [Native recursion help desk](index/kirtusj/pa/rr/parrots-all-the-way-down) |
 | `kirtusj/heliograph` | [Native engine lab](index/kirtusj/he/li/heliograph) |
+| `kirtusj/relief` | [0.1.0 package entry](index/kirtusj/re/li/relief) · [Native viewer](engines/relief/dist/relief.elf) · [Rust source and replay kit](engines/relief/dist/relief-0.1.0.zip) · [Verification](engines/relief/evidence/) |
 
 For a separately downloaded player, open its package entry above and compare the SHA-256 for the matching `.html` path with the downloaded file. For example, run `Get-FileHash -Algorithm SHA256 ./Night_Post.html` in PowerShell or `sha256sum ./Night_Post.html` on Linux in the download directory.
 
