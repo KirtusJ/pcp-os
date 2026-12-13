@@ -79,6 +79,7 @@ impl Drop for Temp {
         for file in [
             "fluxrink.elf",
             "sunspur.elf",
+            "solaverno.elf",
             "heliograph.elf",
             "relief.elf",
             "keyrook.elf",
@@ -95,12 +96,13 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<_> = env::args().skip(1).collect();
     if args.len() < 2 || args.len() > 4 {
         return Err(
-            "Usage: pcp-native-store KERNEL {gullpost|gull64|sunspur|fluxrink|heliograph|relief|keyrook|parrots-all-the-way-down} [host|peer PORT]".into(),
+            "Usage: pcp-native-store KERNEL {gullpost|gull64|sunspur|sol-averno|fluxrink|heliograph|relief|keyrook|parrots-all-the-way-down} [host|peer PORT]".into(),
         );
     }
     let (shelf, file) = match args[1].as_str() {
         "gullpost" => ("games/gullpost-express", "gullpost.elf"),
         "gull64" => ("games/gullpost-express-64", "gull64.elf"),
+        "sol-averno" => ("games/sol-averno", "solaverno.elf"),
         "sunspur" => ("games/sunspur-rally", "sunspur.elf"),
         "fluxrink" => ("games/flux-rink", "fluxrink.elf"),
         "heliograph" => ("engines/heliograph", "heliograph.elf"),

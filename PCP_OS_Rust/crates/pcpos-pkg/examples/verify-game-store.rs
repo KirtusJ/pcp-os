@@ -26,6 +26,11 @@ const PACKAGES: &[(&str, &str, &[&str])] = &[
         "gullpost-express-64",
         &["dist/gull64.elf", "evidence/render-0.1.1/REPORT.md"],
     ),
+    (
+        "games",
+        "sol-averno",
+        &["dist/solaverno.elf", "dist/sol-averno-0.1.0-windows-x64.zip"],
+    ),
     ("games", "sunspur-rally", &["dist/sunspur.elf"]),
     ("games", "flux-rink", &["dist/fluxrink.elf"]),
     ("engines", "heliograph", &["dist/heliograph.elf"]),

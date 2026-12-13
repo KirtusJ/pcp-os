@@ -31,6 +31,7 @@ For the five standalone PCP OS Doom bundles, see the [Doom game archive](games/d
 | --- | --- | --- | --- |
 | Games · 2D courier platformer | [Gullpost Express](games/gullpost-express/) | Deliver a mailbag across three coastal routes and collect postage stamps. | [Package](index/kirtusj/gu/ll/gullpost-express) |
 | Games · 3D courier platformer | [Gullpost Express 64](games/gullpost-express-64/) | Explore Lighthouse Island and deliver the final letter. | [Package](index/kirtusj/gu/ll/gullpost-express-64) |
+| Games · open-world driving | [Sol Averno](games/sol-averno/) | Four islands, third-person driving and exploration. Native PCP OS and [standalone Windows x64](games/sol-averno/dist/sol-averno-0.1.0-windows-x64.zip). | [Package](index/kirtusj/so/l-/sol-averno) |
 | Games · racing | [Sunspur Rally](games/sunspur-rally/) | Single-player time trial, x86-64 PCP OS guest. | [Package](index/kirtusj/su/ns/sunspur-rally) |
 | Games · multiplayer sports | [Flux Rink](games/flux-rink/) | Two-player 3D prototype. Stock kernel for shared keyboard; optional cable kernel for linked guests. | [Package](index/kirtusj/fl/ux/flux-rink) |
 | Applications · worker supervision | [Parrots all the way Down](apps/parrots-all-the-way-down/) | Native queue with parentage, limits and branch cancellation. Hosted source includes a process launcher. | [Package](index/kirtusj/pa/rr/parrots-all-the-way-down) |
@@ -43,7 +44,7 @@ Use the [native Store launcher](native/README.md) for these entries. Both render
 
 ## Play on PCP OS
 
-From the repository root on a machine with QEMU and the [kernel build toolchain](../PCP_OS_Rust/crates/pcpos-kernel/README.md), run the launcher. It builds and measures the kernel and opens one menu with all six games.
+From the repository root on a machine with QEMU and the [kernel build toolchain](../PCP_OS_Rust/crates/pcpos-kernel/README.md), run the launcher. It builds and measures the kernel and opens one menu with all seven games.
 
 ```sh
 sh store/play-native.sh
@@ -66,6 +67,7 @@ The Store uses the repository's `pcpos-pkg` application entry format. Files in a
 | `kirtusj/bellweather-harbor` | [Package entry](index/kirtusj/be/ll/bellweather-harbor) |
 | `kirtusj/gullpost-express` | [Package entry](index/kirtusj/gu/ll/gullpost-express) |
 | `kirtusj/gullpost-express-64` | [Package entry](index/kirtusj/gu/ll/gullpost-express-64) |
+| `kirtusj/sol-averno` | [0.1.0 package entry](index/kirtusj/so/l-/sol-averno) · [Native ELF](games/sol-averno/dist/solaverno.elf) · [Windows x64](games/sol-averno/dist/sol-averno-0.1.0-windows-x64.zip) · [Play guide](games/sol-averno/Play.md) |
 | `kirtusj/sunspur-rally` | [Native racing game](index/kirtusj/su/ns/sunspur-rally) |
 | `kirtusj/flux-rink` | [Native multiplayer game](index/kirtusj/fl/ux/flux-rink) |
 | `kirtusj/parrots-all-the-way-down` | [Native recursion help desk](index/kirtusj/pa/rr/parrots-all-the-way-down) |

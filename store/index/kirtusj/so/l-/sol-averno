@@ -1,0 +1,27 @@
+{
+  "pcp_index": 1,
+  "owner": "kirtusj",
+  "name": "sol-averno",
+  "version": "0.1.0",
+  "kind": "application",
+  "commit": "b49fb3302ce8638c292845945ee9f24daf4c4586",
+  "files": [
+    {
+      "path": "store/games/sol-averno/dist/solaverno.elf",
+      "size": 7907648,
+      "sha256": "8e32056da89dd12003de693670a0378556a324e8433318d3dc32dfad5c158f51"
+    },
+    {
+      "path": "store/games/sol-averno/dist/sol-averno-0.1.0-windows-x64.zip",
+      "size": 1293777,
+      "sha256": "46856da94c269e166c14f708a3962f7c1a6fb5fceaff605af33fa6e3e8bed6b2"
+    }
+  ],
+  "capabilities": [
+    "console",
+    "display",
+    "keys",
+    "sound"
+  ],
+  "withdrawn": false
+}
