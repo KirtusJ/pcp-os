@@ -1,0 +1,12 @@
+{
+  "result": "CONSISTENT_AS_DECLARED",
+  "issues": [],
+  "counts": {
+    "retrieval.for": "22 of 22",
+    "retrieval.invented": "0 of 22",
+    "application.passed": "4 of 4",
+    "application.negative_controls": "1 of 1",
+    "application.positive_controls": "1 of 1"
+  },
+  "note": "Values are the caller's assertions. Nothing was authenticated. A record whose numbers agree is not evidence of onboarding, and a Calibration is not evidence that ACR works."
+}

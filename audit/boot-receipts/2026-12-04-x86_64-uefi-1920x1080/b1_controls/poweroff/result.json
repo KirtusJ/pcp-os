@@ -1,0 +1,8 @@
+{
+ "desktop": true,
+ "status_before": "fo status\u001b[K\r\nVM status: running\r\n(qemu)",
+ "qemu_exit": 0,
+ "bdsdxe_starting_count": 1,
+ "seconds": 10.01,
+ "Q1": true
+}

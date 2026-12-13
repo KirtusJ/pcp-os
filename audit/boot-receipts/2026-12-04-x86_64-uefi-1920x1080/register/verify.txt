@@ -1,0 +1,5 @@
+chain intact: 6 events, head b0466805630024d909584a85417e60d16341484c9f1e8687beeb514030e4963c
+guards replayed: 0 problem(s)
+The guards are those of pcpos 1.0.22. A register is read under the rules of the program that reads it: an event an earlier build accepted may be reported here, and its bytes are unchanged.
+register file SHA-256: fb0b1321dabc3159e914cc0357b0e24362258d68092ee9b92e751d7c65c4ff1b
+A pass is a fact about these bytes. It authenticates nobody and establishes nothing about whether a finding is right.

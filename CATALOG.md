@@ -27,6 +27,7 @@ Every entry at the top of the repository, and every folder one level down in the
 | `store` | The Store: packaged applications, games, engines and their index. | not determined |
 | `apps/mockingbird` | Mockingbird, the native x86-64 RAM text editor, its Windows VM launcher and package recipe. The Store pins its guest executable, portable VM and font notice. | no |
 | `apps/surfbird` | Surfbird: the native page reader and its host side. | not determined |
+| `audit/boot-receipts` | Proof-of-boot receipts: an ISO boot with its predicates, serial log, screendump, register and calibration record (4 December 2026). Scratch paths are written `<scratch>/`. | no |
 | `audit/calibration` | Calibration records of an earlier session. | no |
 | `audit/director-z3-tasks` | Director Z3's recorded-task tool and records. The records are proposed to stay only on branch z3/task-records. | no |
 | `audit/games` | Game builds and recorded play, 14 November 2026. | no |

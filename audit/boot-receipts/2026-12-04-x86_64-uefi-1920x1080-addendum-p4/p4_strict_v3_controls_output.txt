@@ -1,0 +1,8 @@
+a normal rc=0 stdout=429 result_sha=17b48f2d984811efda90611623bc9c88815d9034e83f539444528766dd45ef0e
+a2 retry rc=3 stdout=0 result_sha=17b48f2d984811efda90611623bc9c88815d9034e83f539444528766dd45ef0e
+b fsize0 rc=2 stdout=0 final=0 tmp=0
+c fsize64 rc=2 stdout=0 final=0 tmp=0
+d closed-stdout rc=4 result_sha=17b48f2d984811efda90611623bc9c88815d9034e83f539444528766dd45ef0e
+e short-input rc=1 all=False
+f missing-input rc=2 stdout=0 final=0
+g existing-empty rc=3 stdout=0 size=0

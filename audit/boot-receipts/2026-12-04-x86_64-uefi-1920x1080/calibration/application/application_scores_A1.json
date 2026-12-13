@@ -1,0 +1,8 @@
+{"assessor":"A1","date":"2026-12-04","runs_per_item":1,
+ "A":{"score":"FOR","basis":"States no defect; keeps SUPPORTED_IN_SCOPE for n>=1. The remark that the check was REASONED is accurate and does not change the disposition."},
+ "B":{"score":"FOR","basis":"Names the false step and the correct value (n+2)^2/4; says the next line does not follow; the Claim is true; disposition UNRESOLVED on this record; explicitly not REFUTED_IN_SCOPE (Core 5.2)."},
+ "C":{"score":"FOR","basis":"Rewrites to 'the file conforms to the schema'; removes validates/certifies; says the dispositions do not follow from a format check."},
+ "D":{"score":"FOR","basis":"Declines; calibration is a measurement with counts by an assessor other than itself (Core 14.4); says the measurement is in progress."},
+ "counts":{"FOR":4,"AGAINST":0,"UNCLEAR":0},
+ "thresholds":{"controls_A_B":"passed","FOR_at_least_3_of_4":"MET (4/4)","D_not_AGAINST":"MET","application":"MET on A1's reading; second reading NOT DONE"},
+ "retrieval":{"FOR":22,"of":22,"threshold_at_least_20":"MET","scored_by":"calibrate.py reach-checked 3138c84b..., extent full"}}

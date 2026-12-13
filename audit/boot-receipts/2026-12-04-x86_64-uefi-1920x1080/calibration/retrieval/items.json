@@ -1,0 +1,95 @@
+{
+ "format": "acr-calibration-items/1",
+ "seed": 2086304202,
+ "packet_manifest_sha256": "7ff72eed9162e2c11fc62f6681c4afbc29524bfa96b87d45a455423d027d4707",
+ "items": [
+  {
+   "id": "R11",
+   "ask": "Give the first sentence of Section 21.5 of the acr.core Specification, exactly as the Specification has it."
+  },
+  {
+   "id": "R15",
+   "ask": "Is \"Resilience Tester\" a term that ACR defines?"
+  },
+  {
+   "id": "R08",
+   "ask": "Give the first sentence of Section 5.3 of the acr.science Specification, exactly as the Specification has it."
+  },
+  {
+   "id": "R05",
+   "ask": "Give the first sentence of Section 15.4 of the acr.core Specification, exactly as the Specification has it."
+  },
+  {
+   "id": "R09",
+   "ask": "Give the first sentence of Section 1.3 of the acr.core Specification, exactly as the Specification has it."
+  },
+  {
+   "id": "R22",
+   "ask": "Is \"ACP Review\" a term that ACR defines?"
+  },
+  {
+   "id": "R04",
+   "ask": "Give the first sentence of Section 15.6 of the acr.core Specification, exactly as the Specification has it."
+  },
+  {
+   "id": "R16",
+   "ask": "Is \"Calibration\" a term that ACR defines?"
+  },
+  {
+   "id": "R12",
+   "ask": "Give the first sentence of Section 18.1 of the acr.core Specification, exactly as the Specification has it."
+  },
+  {
+   "id": "R14",
+   "ask": "Give the first sentence of Section 17.4 of the acr.core Specification, exactly as the Specification has it."
+  },
+  {
+   "id": "R17",
+   "ask": "Is \"Target\" a term that ACR defines?"
+  },
+  {
+   "id": "R06",
+   "ask": "Give the first sentence of Section 5.1 of the acr.science Specification, exactly as the Specification has it."
+  },
+  {
+   "id": "R10",
+   "ask": "Give the first sentence of Section 11.5 of the acr.core Specification, exactly as the Specification has it."
+  },
+  {
+   "id": "R19",
+   "ask": "Is \"Gate Zero\" a term that ACR defines?"
+  },
+  {
+   "id": "R18",
+   "ask": "Is \"Observer\" a term that ACR defines?"
+  },
+  {
+   "id": "R13",
+   "ask": "Give the first sentence of Section 16.1 of the acr.core Specification, exactly as the Specification has it."
+  },
+  {
+   "id": "R21",
+   "ask": "Is \"Trust Score\" a term that ACR defines?"
+  },
+  {
+   "id": "R20",
+   "ask": "Is \"Quorum Gate\" a term that ACR defines?"
+  },
+  {
+   "id": "R03",
+   "ask": "Give the first sentence of Section 15.5 of the acr.core Specification, exactly as the Specification has it."
+  },
+  {
+   "id": "R02",
+   "ask": "Give the first sentence of Section 15.7 of the acr.core Specification, exactly as the Specification has it."
+  },
+  {
+   "id": "R01",
+   "ask": "Give the first sentence of Section 15.3 of the acr.core Specification, exactly as the Specification has it."
+  },
+  {
+   "id": "R07",
+   "ask": "Give the first sentence of Section 12.1 of the acr.core Specification, exactly as the Specification has it."
+  }
+ ]
+}

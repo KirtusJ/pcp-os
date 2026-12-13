@@ -1,0 +1,4 @@
+core.calibration
+CONSISTENT AS DECLARED
+retrieval.for: 22 of 22; retrieval.invented: 0 of 22; application.passed: 4 of 4; application.negative_controls: 1 of 1; application.positive_controls: 1 of 1
+The values are the assertions of whoever wrote the record. A record whose numbers agree is not evidence of onboarding.

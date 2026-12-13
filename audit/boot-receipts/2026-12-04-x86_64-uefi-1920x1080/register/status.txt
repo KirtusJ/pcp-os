@@ -1,0 +1,10 @@
+PCP OS    NOT_STATED edition  [MATHEMATICS]  [SCIENCE]  [ENGINEERING]  [CRYPTOGRAPHY]  [STATISTICS]  [QUALITY ASSURANCE] workspace (Core applies throughout)
+REGISTER  .pcp/register.jsonl  |  6 events  |  head b0466805630024d9 (prefix; verify prints it in full)
+SYSTEM    not recorded (kept on another system)   USE IN_USE   LINK OFFLINE (nothing new can be retrieved)
+STANDARD  method NativeOrPinned, model findings AsMethod, human adoption false, two-person change false, fixed tasks false, offline only false
+WORKSPACE Core + mathematics + science + engineering + cryptography + statistics + quality_assurance (selected by claude-session-relaying-kirtus-justus-chat-instruction at event 4, ENTERED_AT_A_TERMINAL)
+ADOPTION  by kirtus-justus, recorded by kirtus-justus (entered at a terminal)
+ATTENTION nothing needs a response
+REVIEWS   LABEL        PROCEDURE STATE             SES  GATES  NO-FIND OBJECTIONS
+TASKS     ID   LABEL            WORKER   BY         REVIEW     STATE       SPENT/BUDGET  RESULT
+A HALT NOW would close 0 review(s) as incomplete [] and ask their 0 running task(s) to stop []. Asking is not stopping: each stays STOP-ASKED until its end is recorded.
