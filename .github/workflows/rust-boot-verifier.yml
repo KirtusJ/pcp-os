@@ -1,0 +1,20 @@
+name: Rust boot verifier regression
+on:
+  pull_request:
+    paths:
+      - 'PCP_OS_Rust/tools/boot-verifier/**'
+      - 'PCP_OS_Rust/crates/pcpos-core/**'
+      - '.github/workflows/rust-boot-verifier.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pin Rust
+        run: rustup toolchain install 1.97.0 --profile minimal
+      - name: Compile and run fixture and adversarial tests (no VM)
+        run: cargo +1.97.0 test --locked --manifest-path PCP_OS_Rust/tools/boot-verifier/Cargo.toml
