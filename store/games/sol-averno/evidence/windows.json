@@ -1,0 +1,46 @@
+{
+  "binary": "SolAverno.exe",
+  "sha256": "6e469ce02c5cb04d6916e3e36f13e411411eb1de3d782ee371c848def293f6df",
+  "bytes": 7949824,
+  "imports": [
+    "gdi32.dll",
+    "kernel32.dll",
+    "msvcrt.dll",
+    "user32.dll",
+    "winmm.dll",
+    "xinput1_4.dll"
+  ],
+  "checks": {
+    "--check": 0,
+    "--check-loop": 0,
+    "--check-audio": 0,
+    "--capture": 0
+  },
+  "Tape_bgrx_sha256": "c8d6619b69bc0f84d0b273c4c5007262fa4caea8cf52dba91399817aad96b638",
+  "Stopped_bgrx_sha256": "c6f35b974de27ef2ab17a5661a4916959c9af2d58aca9a026ec26bd5eba43c45",
+  "matching_world_rgb_sha256": {
+    "1": "a398886fd0ac4599ecdef78b17cbc0920c813a1318b4beb017c083aa38861e3a",
+    "2": "5b39e128c8e9e156ab70a211d07aba78552ac78ebdb2fb71cd534e94610b11d4",
+    "3": "56c84211ced8bef03568243c0b9d4d80a4f03b0f3b1edfa50d2f5b9203b3e115",
+    "4": "75615c1061f115be593ba6c01ca3b26846d4abef5211549726b8a030914729e0",
+    "5": "87862d06a365510c3f35871d5f6b78112f73f98489fcbbf36c8771b5b95161f8",
+    "6": "1e6450ae26767ab52978a88b32cf9953c2b980208dbcd61f0a568277af44f735",
+    "7": "c7e61a8daf7ac904d64b7b361e716d3d9d8406765620bdaad52451dd37ccee5f",
+    "8": "2ed90fa48171379d678884922428daea3856587eb31232c10d253378edfbd484",
+    "9": "dc3b3ad7043c343200a86de78f5229a7e2f05d0874dbea78e876dbb741b2188b",
+    "A": "bb2bd67942442b4df50eea850cf74a8a83775ffc7e27aabb78aaaa257d955683",
+    "B": "a20d6599cea8f3e22ed806e604e32af7280196f4b625a2502ad5d10e83ed70ec",
+    "C": "abc951acc26f1738c6a58e76dbf1b941f60a268adb8a1eef0f365c7ae0a3db04",
+    "D": "3e42b7ab74af70afba31446be8eb32815b47f95426d20cfdadf938bb4862d248",
+    "E": "29d8ab3876be10529ea60ee6d9100772146207bc96af4a405b607a0db85ec0dd",
+    "F": "a554cfed3bbbe6dbbbc134086f1c9cbeb969014e69a00df9b1475c028a49e2fd",
+    "G": "b08ab4c1d0d3928acd7d4adcc4b63c8dd5c7f5b6ab074ffc2e2cb0d37521cd5d",
+    "H": "69778d4de6955c51ffa6b8338fe499a56edcd21736660f96c6ca755c2ffcb3fb",
+    "I": "e050a0e2411e50d233377c3363eb1832baa917bbb50e93a52c23aefe599cc484",
+    "J": "6e5c52a2c7f23deb51e4156a6d355a1056eb26dcf5131c84e6479ce4a502e0e7"
+  },
+  "guest_run": "2e6f3edd-dc1c-4dbb-b6f0-8c06448fec78",
+  "identical_final_rgb_pixels": 2073600,
+  "common_rgb_sha256": "8d676e97d1d557bc2a484530211a524e0453e3a6153a054beb10232f29266151",
+  "capture_refuses_overwrite": true
+}

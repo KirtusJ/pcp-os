@@ -1,0 +1,377 @@
+{
+  "all_parts": 95,
+  "pool": [
+    23806,
+    26607
+  ],
+  "limits": [
+    26000,
+    31000
+  ],
+  "max_vertices": 1064,
+  "per_part_limit": 1088,
+  "coupe": [
+    7206,
+    8348
+  ],
+  "details": {
+    "0": {
+      "vertices": 1064,
+      "triangles": 1544,
+      "bounds_cm": [
+        [
+          -118,
+          118
+        ],
+        [
+          16,
+          125
+        ],
+        [
+          -222,
+          228
+        ]
+      ],
+      "zero_area": 0,
+      "volume6": 27107508,
+      "topology": {
+        "parts": 10,
+        "negative_volumes": [],
+        "unpaired": 0,
+        "nonmanifold": 0
+      }
+    },
+    "1": {
+      "vertices": 170,
+      "triangles": 288,
+      "bounds_cm": [
+        [
+          -81,
+          81
+        ],
+        [
+          61,
+          122
+        ],
+        [
+          -190,
+          118
+        ]
+      ],
+      "zero_area": 0,
+      "volume6": 8373216,
+      "topology": {
+        "parts": 1,
+        "negative_volumes": [],
+        "unpaired": 0,
+        "nonmanifold": 0
+      }
+    },
+    "2": {
+      "vertices": 940,
+      "triangles": 760,
+      "bounds_cm": [
+        [
+          -112,
+          112
+        ],
+        [
+          14,
+          108
+        ],
+        [
+          -227,
+          230
+        ]
+      ],
+      "zero_area": 0,
+      "volume6": 1497072,
+      "topology": {
+        "parts": 34,
+        "negative_volumes": [],
+        "unpaired": 0,
+        "nonmanifold": 0
+      }
+    },
+    "3": {
+      "vertices": 218,
+      "triangles": 184,
+      "bounds_cm": [
+        [
+          -95,
+          95
+        ],
+        [
+          77,
+          102
+        ],
+        [
+          -222,
+          -176
+        ]
+      ],
+      "zero_area": 0,
+      "volume6": 127212,
+      "topology": {
+        "parts": 7,
+        "negative_volumes": [],
+        "unpaired": 0,
+        "nonmanifold": 0
+      }
+    },
+    "4": {
+      "vertices": 104,
+      "triangles": 128,
+      "bounds_cm": [
+        [
+          -82,
+          82
+        ],
+        [
+          41,
+          70
+        ],
+        [
+          175,
+          219
+        ]
+      ],
+      "zero_area": 0,
+      "volume6": 8868,
+      "topology": {
+        "parts": 4,
+        "negative_volumes": [],
+        "unpaired": 0,
+        "nonmanifold": 0
+      }
+    },
+    "5": {
+      "vertices": 158,
+      "triangles": 116,
+      "bounds_cm": [
+        [
+          -96,
+          96
+        ],
+        [
+          54,
+          116
+        ],
+        [
+          -227,
+          -65
+        ]
+      ],
+      "zero_area": 0,
+      "volume6": 14988,
+      "topology": {
+        "parts": 6,
+        "negative_volumes": [],
+        "unpaired": 0,
+        "nonmanifold": 0
+      }
+    },
+    "6": {
+      "vertices": 288,
+      "triangles": 400,
+      "bounds_cm": [
+        [
+          -66,
+          66
+        ],
+        [
+          21,
+          31
+        ],
+        [
+          -227,
+          -210
+        ]
+      ],
+      "zero_area": 0,
+      "volume6": 13096,
+      "topology": {
+        "parts": 4,
+        "negative_volumes": [],
+        "unpaired": 0,
+        "nonmanifold": 0
+      }
+    },
+    "7": {
+      "vertices": 48,
+      "triangles": 24,
+      "bounds_cm": [
+        [
+          -65,
+          65
+        ],
+        [
+          21,
+          31
+        ],
+        [
+          -305,
+          -227
+        ]
+      ],
+      "zero_area": 0,
+      "volume6": 91728,
+      "topology": {
+        "parts": 2,
+        "negative_volumes": [],
+        "unpaired": 0,
+        "nonmanifold": 0
+      }
+    },
+    "8": {
+      "vertices": 290,
+      "triangles": 528,
+      "bounds_cm": [
+        [
+          -17,
+          17
+        ],
+        [
+          -37,
+          37
+        ],
+        [
+          -37,
+          37
+        ]
+      ],
+      "zero_area": 0,
+      "volume6": 549960,
+      "topology": {
+        "parts": 2,
+        "negative_volumes": [],
+        "unpaired": 0,
+        "nonmanifold": 0
+      }
+    },
+    "9": {
+      "vertices": 776,
+      "triangles": 704,
+      "bounds_cm": [
+        [
+          -16,
+          16
+        ],
+        [
+          -27,
+          27
+        ],
+        [
+          -27,
+          27
+        ]
+      ],
+      "zero_area": 0,
+      "volume6": 183932,
+      "topology": {
+        "parts": 24,
+        "negative_volumes": [],
+        "unpaired": 0,
+        "nonmanifold": 0
+      }
+    }
+  },
+  "zero_area_counts": [],
+  "hashes": [
+    "1b917e910ca026a5c33bafdc242726d2249dd1b9e546065c2bf95229130bed2c",
+    "6aa7d009d1a80ab2d8079b322eeda1ca104cd7976c6936708403b6f0c7f2a2fd",
+    "043a239c61098f5b6519654088de58fb440db0dad7d877b62c990fbc72c8fa7a",
+    "d27333c85b6d1df0071f2eec5e7784a4d11ac4f63db8a534efd48e88d104c3e7",
+    "b91f5d208738c50740e9d8972905a49ee9f55ca15d1118474f28d08f9a3a1557",
+    "722c2b234708730be147549ebdf50ba57d7e628c50f530fdd765684d4571d02d",
+    "51bc58afdc513373c4a53923cd12115c1b8c58f169562d1c1408494901ad254b",
+    "d48648a4c81103594209780b0f3792361de656ccfedc264332bd1ea483ebb4b5",
+    "61fe09c95b6b5080217a7a0e1b743f388ae382adde53ad84ffcbabac68b776b4",
+    "c7ff7742791fdf036c247a19719aa6a6fbf69d5ed7a62077cce165df7384562c",
+    "040afc645135797bef4c0fffeb2e82cc8ccd8a086ed3202240051f6279ee6bd7",
+    "2927e7ea08312431d23722ceffb522a738f069409cfeba27bbc5c88fe48fb54c",
+    "02d583c4c97a501a36a06eafd043556b6e9655767a95a9e86eef52b5bddeefbc",
+    "a18f303dfae193c042d144ca1f6f2b0e9fcb3aa559c3fb6259984314e6b952b9",
+    "dbaf3130be1f049e604c533232ca3338ef4cea2a491f0a027fa62098f095fb9c",
+    "8409357b60565385aa390966e62ebd277d0f34946376e7d62e77ad7897310143",
+    "1c0883b529daab5280d38b893b99253edbc0a66b3eb1b1c52d342b70f3775999",
+    "ec5f419b50cd5e34838cfc7eae0cf6b193a1abce11230823eae1496ed1013c90",
+    "390237436995ca6fccb3e7a2d4900c9be84481580cf25a721905c340b83fea66",
+    "ff93c9e3b13eb9027b69a810b41a5e09460286848dbdb00a9d24f885338d746b",
+    "0156f3397590210d40c23340ef56281e1c013c8bb5c01007099e6a4754994332",
+    "3aec484b4e75bef4ecb4c2354bd543fe62b27f4722596470f0be79ddfd576b54",
+    "4e3e910a6f57c93a5f91ea11f920e4bd6abc37f9a2a932b8fca408be9e7b9fb3",
+    "9e704ad6a5ecc876f401946f8a3884422ac6842e7d27ac93e75387b125e857d8",
+    "f6a844840fc7ba53bc96c3dacf20370a4a1c144f2fb265c782d8ca440135b67b",
+    "17adc16425250d1780c9938bec08d9f212fc817795def91287576f5365fd124d",
+    "9c0311e119a8f1b903ea53bc48db57102574976d4ed25a165ec38110c1368621",
+    "d303d47eef5862a30c4160042513e4cf7e2518169fb22cfefd25ba466470b5db",
+    "f4195d119e1629e98fa8355a5e11fb8ab53a3c6eae66292bcac4e9c7256496c0",
+    "15aa7cfa04a501c312c4b45b7e5b45b4452b4fd9583397f0eb2ac5610e04013d",
+    "50d5b7fb4c13d20eafd88083b79545394c7ecce76632331388c92771f7f5de56",
+    "7db2ddd8871a64bd33228af1ed341bba6454c9d38bfea3212a5ab7544f820f4a",
+    "382cc5dfaa39f752c759fc66cd9111fcf7592890a1eb1bb8370ea659ccb14723",
+    "c9136f19bac6e874fa6b7ce6690c90a9bba6e83429b6bfed59558e52a337f1a7",
+    "89557611e02ff37052fdead6015e50f8007552fb83836147ab919502932ee96f",
+    "1bd77568c785e61a612d4601c43e8f8a9f2474f3c520682f872b819bd8643554",
+    "bbb5e64cb94f58603f83d035b359671e408c2faa1802a5a4d625b60c64bc7a31",
+    "380771cc679a547db3b508e03a85120f2272e5268703f5994ec161d054c7d70e",
+    "ecf40fe9c331330b772efbfc988f7dd06cf269393e045de9159eebd2803b56c4",
+    "9cc9bac0d234730cb5ea842cd9292b4bbcf42e243bfbbbeefcfc57b69a02acf1",
+    "ec8833afcf68a36da3013c1c805c1669dcdd5b043d884a23502b6e4bfce3a8f6",
+    "637ff390c168e764fb5e087e84a299cc6826f7639861d37f2aad77ee85bb8387",
+    "aa0688cb61692f8c76d236af149b1a42ceda6333b2fde7f74ad3bc1274d58ea7",
+    "b48134319d74d8e79b5b9e7954f0c410bfbbc79150f41b7bbd154a0738d2a039",
+    "7394fcf086af437ba5ebc04c37e8a0642272bbffbe7bc0de83d515a74ad8e758",
+    "816d5e1daff232ec43bfd48ab0d723ae8043ac73393afda00206a5a005905135",
+    "6773f8c4b69627011ac0ecc3916f5c7175d0c6355c130ecf0b6e2809d4b86a2c",
+    "7f707626f454c70b248ad5ea6d9dd9ae2e671a7c222685c9ca91d6e9955c95d4",
+    "f42711ddcec61adfb655e1f6f43bdf10548392601dd348884afb64719770752f",
+    "9519803f15464fcf7f753ee8c92a0ac75deae3d7aa4af074e3775b6302e1581c",
+    "a3d6c68aee8368c94eea9b257304623262159437a13d7bec07c63b000a7ce773",
+    "9a0067b853d77a845c84537c551493a35cc4aeb2ddd72e4ad88f0a0a8fa441e6",
+    "3bdfb12bba4ac5e5cb8a20ab9e2d525848f568035d8dd67ed184b6cedc02b036",
+    "bd169afc0b683e37594f63d65b342381d01a330544c5170312601dd87eac48f4",
+    "f4e8a822689f4248394821ca9f923b7000abea1b798f4d519099c2ee55941a85",
+    "e1e18c3b08aa1457b2e28a3e2b40513f515bdd4244da23e4b9cc10d9da6be70c",
+    "4ecee947bb5ca20e0c778143dc8e9267bc5430e90f711893891fb332b47318f8",
+    "ee107fca40de17cb37d72b0e9003f8a7520e46c61acf511f7baa75b06ffd0737",
+    "767b1e70ad9e237938d2ef31c25b427f5235166c04ac87bf7caa2029d757a596",
+    "161dfd3db3d2808b0ead36ab00e279be4cb83a2c11fc5396e044475886af667a",
+    "a1824667c840acb2019ed139a922d17c18788008288f823039b4cba549b51d7b",
+    "b209c2fb18a617c71e427e975eb622cefb88aa4177bd1b563eaf2989059d001b",
+    "bd6d05e192e08cedeba6d262610c5756d88b74c20ba9f68d43a96e83510a4e6b",
+    "1199ba10c8b740626b9937603a6a5e22428c883b1c7772b9a088916624625ce2",
+    "fa7c07bca9505dc8a4a50ae00efd0e43bf88e4d9a80dc3ccf21de47ae9787e83",
+    "f2ad3322ea685d1ba3fee5b25f1c9b6d87b531b9625c110ec22f7444cb7e4da8",
+    "c3a09e9b15335f7ac836ce2b5567ca7268802053cb08a1492b1d7cfa4627d590",
+    "c4d53c4fb511991a3131b774297c15164220cfb6e5026ae7448243d03e5fd7c0",
+    "c208f74db7a070147e4c9e9d8d6761c0a2d5dd42f64026e35e6f1097d592132f",
+    "7962d8108f5ecae20c516e9ddafe5ddefe5d97f59f05b44b6a1f6b7891cee4f3",
+    "cc88861c608a994347712c6745670c1cadb0a7d3abbd675672b1da3e0149fccc",
+    "42c137c1edf4e04c98c16ce679107e2a156b020ff8a250f5a37c0177ec383465",
+    "1fb0aeab543442277130c8defd48bcff4b947d5ce3aa801415faa762d7ec83f5",
+    "65429346ca29a95a492d330017556fa3f4b1436fd2df244d2e4a814f723e6beb",
+    "32d9ef53deab8ce1299bcae90e8208007a63b637ef9a4cef4b1aa3ae9e58d28c",
+    "4fb8fb2d2ea1409b103c607ccb65ba1f83cd215cffeb5f34ff48539bb97a7ea1",
+    "5de55493775abe5c173877828d3bd079e6d34427dea393973978ea69a81dc7f0",
+    "381b26acaf61b602530ba919bc68325ca840de2ce227cffd2858e493a932828d",
+    "14e3be287f4124acd8abaed9a30ac155151d1cdd553e27bcb1d6962bd02dabe1",
+    "8ce37c6c5b9e52bd185e8255b16ab596be61fadf498e7095233f2c369472b81b",
+    "8ad6b3eca8c4e87431e9ce68267f2becfde111c2ce1ffce5fe3f8dc36c959268",
+    "06b71fbf392475ac82083b1f14bc35187318e001694436768c54664711144b68",
+    "28dd9acc9cd9c3f030eeeac65f2c3e09a6345c5c9482824c6fc7d4446fa85c08",
+    "269c0467d85a78429acaddda08228fd98a36ba1aa0c187f1ceef895b918f628b",
+    "edfa2b7e0c198e088edb57c6d44867c3c9a5979c03f42f898460abd4a2a0af2c",
+    "d43cac3fac2d0723cc02f88acba74453c14f6ecd14ad0bc9f12eda12fa2b8701",
+    "49e5bc069ddabc51644cc3362f494d8c73fedb1343b72bf3b8959119d6bf08af",
+    "d3d906f1fb80b6177d1b874496ad0c4bb7225ffe8d55718cfbee4ffa8060ddb8",
+    "bd93e111bede83f19e977d40abec08c400f9da6371dffca66fa24d1112e840cd",
+    "507aad102ec7d8affe9ca469a45dd00e50e016ee9fa6e9c9d8e6fba3aa0754ac",
+    "c8b0fb57d92f94e7aa7d03bde4444489e1c5e0727058a46f6d7841ba599350a1",
+    "5c2b379044181ca8e06dcc67838d5fa85b5b1547cdcf9e6944d9762fb4ed0710",
+    "ebe14073ca94317e1246fdafd69e94dd7a5663cb1ece6f08c0ac511385cf77c9",
+    "830f651af9f90480372e45c71c191a2965a0aaa2d5cc621bda543508b64e7890",
+    "2387705314f32c0b1c96ff66774ed7b8d772c3aadb27942399d26c3bce8cf7bc"
+  ]
+}

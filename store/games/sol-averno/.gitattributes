@@ -1,0 +1,8 @@
+/data/** -text
+/data/glyph.rs whitespace=cr-at-eol
+/data/font.bin binary
+/type/*.ttf binary
+/type/OFL.txt -text -whitespace
+/dist/*.zip binary
+/evidence/*.png binary
+/evidence/*.mp4 binary

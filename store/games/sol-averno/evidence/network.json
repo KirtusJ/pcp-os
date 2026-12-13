@@ -1,0 +1,10 @@
+{
+  "vertices": 227,
+  "links": 307,
+  "directed_pairs": 51529,
+  "distinct_endpoint_pairs": 51302,
+  "total_street_cm": 3915955,
+  "diameter_cm": 361002,
+  "graph_sha256": "8b770e07d6b403726a61d6032d2e813b1d392ef5173faf2ce05f22d59d055bc1",
+  "mismatches": 0
+}

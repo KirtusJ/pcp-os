@@ -1,0 +1,1888 @@
+{
+  "first_shift": [
+    {
+      "key": 32,
+      "frames": 1,
+      "x": 236,
+      "z": 2850,
+      "yaw": 0,
+      "foot": 0,
+      "progress": 0,
+      "statements": 0,
+      "tick": 0,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": 131072,
+      "frames": 1,
+      "x": 236,
+      "z": 2850,
+      "yaw": 0,
+      "foot": 0,
+      "progress": 0,
+      "statements": 0,
+      "tick": 0,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": 16,
+      "frames": 1,
+      "x": 236,
+      "z": 2850,
+      "yaw": 0,
+      "foot": 0,
+      "progress": 0,
+      "statements": 0,
+      "tick": 0,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": 32,
+      "frames": 1,
+      "x": 236,
+      "z": 2850,
+      "yaw": 0,
+      "foot": 0,
+      "progress": 2,
+      "statements": 0,
+      "tick": 0,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        1115,
+        4776
+      ]
+    },
+    {
+      "key": 4,
+      "frames": 65,
+      "x": 236,
+      "z": 4029,
+      "yaw": 0,
+      "foot": 0,
+      "progress": 3,
+      "statements": 0,
+      "tick": 65,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        1115,
+        4776
+      ]
+    },
+    {
+      "key": 8,
+      "frames": 42,
+      "x": 236,
+      "z": 4767,
+      "yaw": 0,
+      "foot": 0,
+      "progress": 3,
+      "statements": 0,
+      "tick": 107,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        1115,
+        4776
+      ]
+    },
+    {
+      "key": 4096,
+      "frames": 1,
+      "x": 407,
+      "z": 4767,
+      "yaw": 0,
+      "foot": 1,
+      "progress": 3,
+      "statements": 0,
+      "tick": 108,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        1115,
+        4776
+      ]
+    },
+    {
+      "key": 2,
+      "frames": 14,
+      "x": 407,
+      "z": 4767,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 3,
+      "statements": 0,
+      "tick": 122,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        1115,
+        4776
+      ]
+    },
+    {
+      "key": 260,
+      "frames": 82,
+      "x": 2047,
+      "z": 4767,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 7,
+      "statements": 0,
+      "tick": 204,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": 264,
+      "frames": 82,
+      "x": 407,
+      "z": 4767,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 7,
+      "statements": 0,
+      "tick": 286,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": 131072,
+      "frames": 1,
+      "x": 407,
+      "z": 4767,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 7,
+      "statements": 0,
+      "tick": 286,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 407,
+      "z": 4767,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 7,
+      "statements": 0,
+      "tick": 286,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": 32,
+      "frames": 1,
+      "x": 407,
+      "z": 4767,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 7,
+      "statements": 0,
+      "tick": 286,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        4200,
+        10400
+      ]
+    },
+    {
+      "key": 1,
+      "frames": 14,
+      "x": 407,
+      "z": 4767,
+      "yaw": 0,
+      "foot": 1,
+      "progress": 7,
+      "statements": 0,
+      "tick": 300,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        4200,
+        10400
+      ]
+    },
+    {
+      "key": 260,
+      "frames": 275,
+      "x": 407,
+      "z": 10267,
+      "yaw": 0,
+      "foot": 1,
+      "progress": 7,
+      "statements": 0,
+      "tick": 575,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        4200,
+        10400
+      ]
+    },
+    {
+      "key": 2,
+      "frames": 14,
+      "x": 407,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 7,
+      "statements": 0,
+      "tick": 589,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        4200,
+        10400
+      ]
+    },
+    {
+      "key": 260,
+      "frames": 190,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 7,
+      "statements": 0,
+      "tick": 779,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": 512,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        0,
+        0
+      ]
+    }
+  ],
+  "reconfirm_circles": [
+    {
+      "key": 131072,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": 32,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        4200,
+        10400
+      ]
+    },
+    {
+      "key": 131072,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        4200,
+        10400
+      ]
+    },
+    {
+      "key": 32,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        4200,
+        10400
+      ]
+    },
+    {
+      "key": 131072,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        4200,
+        10400
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        4200,
+        10400
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        4200,
+        10400
+      ]
+    },
+    {
+      "key": 32,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        63200,
+        22600
+      ]
+    },
+    {
+      "key": 131072,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        63200,
+        22600
+      ]
+    },
+    {
+      "key": 32,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        63200,
+        22600
+      ]
+    },
+    {
+      "key": 131072,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        63200,
+        22600
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        63200,
+        22600
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        63200,
+        22600
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        63200,
+        22600
+      ]
+    },
+    {
+      "key": 32,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        68000,
+        3700
+      ]
+    },
+    {
+      "key": 131072,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        68000,
+        3700
+      ]
+    },
+    {
+      "key": 32,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        68000,
+        3700
+      ]
+    },
+    {
+      "key": 131072,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        68000,
+        3700
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        68000,
+        3700
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        68000,
+        3700
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        68000,
+        3700
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        68000,
+        3700
+      ]
+    },
+    {
+      "key": 32,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        18500,
+        -81300
+      ]
+    },
+    {
+      "key": 131072,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        18500,
+        -81300
+      ]
+    },
+    {
+      "key": 32,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        18500,
+        -81300
+      ]
+    },
+    {
+      "key": 131072,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        18500,
+        -81300
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        18500,
+        -81300
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        18500,
+        -81300
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        18500,
+        -81300
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        18500,
+        -81300
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        18500,
+        -81300
+      ]
+    },
+    {
+      "key": 32,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        -48000,
+        -78500
+      ]
+    },
+    {
+      "key": 131072,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -48000,
+        -78500
+      ]
+    },
+    {
+      "key": 32,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        -48000,
+        -78500
+      ]
+    },
+    {
+      "key": 131072,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -48000,
+        -78500
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -48000,
+        -78500
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -48000,
+        -78500
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -48000,
+        -78500
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -48000,
+        -78500
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -48000,
+        -78500
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -48000,
+        -78500
+      ]
+    },
+    {
+      "key": 32,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        -74400,
+        56600
+      ]
+    },
+    {
+      "key": 131072,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -74400,
+        56600
+      ]
+    },
+    {
+      "key": 32,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        -74400,
+        56600
+      ]
+    },
+    {
+      "key": 131072,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -74400,
+        56600
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -74400,
+        56600
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -74400,
+        56600
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -74400,
+        56600
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -74400,
+        56600
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -74400,
+        56600
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -74400,
+        56600
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -74400,
+        56600
+      ]
+    },
+    {
+      "key": 32,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        -99900,
+        76400
+      ]
+    },
+    {
+      "key": 131072,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -99900,
+        76400
+      ]
+    },
+    {
+      "key": 32,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        -99900,
+        76400
+      ]
+    },
+    {
+      "key": 131072,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -99900,
+        76400
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -99900,
+        76400
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -99900,
+        76400
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -99900,
+        76400
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -99900,
+        76400
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -99900,
+        76400
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -99900,
+        76400
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -99900,
+        76400
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -99900,
+        76400
+      ]
+    },
+    {
+      "key": 32,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        -64500,
+        80200
+      ]
+    },
+    {
+      "key": 131072,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -64500,
+        80200
+      ]
+    },
+    {
+      "key": 32,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        -64500,
+        80200
+      ]
+    },
+    {
+      "key": 131072,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -64500,
+        80200
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -64500,
+        80200
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -64500,
+        80200
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -64500,
+        80200
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -64500,
+        80200
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -64500,
+        80200
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -64500,
+        80200
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -64500,
+        80200
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -64500,
+        80200
+      ]
+    },
+    {
+      "key": 256,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -64500,
+        80200
+      ]
+    },
+    {
+      "key": 32,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        -81700,
+        79900
+      ]
+    },
+    {
+      "key": 131072,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 1,
+      "pin": [
+        -81700,
+        79900
+      ]
+    },
+    {
+      "key": 32,
+      "frames": 1,
+      "x": 4207,
+      "z": 10267,
+      "yaw": 252,
+      "foot": 1,
+      "progress": 15,
+      "statements": 1,
+      "tick": 780,
+      "collisions": 0,
+      "struck": 0,
+      "gates": 0,
+      "atlas": 0,
+      "pin": [
+        -81700,
+        79900
+      ]
+    }
+  ],
+  "preserved": 9
+}

@@ -1,0 +1,227 @@
+PCP OS kernel 0.3.1 | x86_64 | new kernel, written in Rust | early
+memory reported by the loader: 640 KiB below 1 MiB, 7168 KiB above
+processors: not known (no root pointer where a BIOS puts it, and the loader named none); this kernel runs on one
+kernel image: code 0x101000..0x17d000, read-only data 0x17d000..0x1b8000, end 0x12a5000
+protections: paging true, supervisor write protection true, no-execute true, long mode true
+display memory: writes will be combined (page-attribute table 0x0007040600070106, was 0x0007040600070406)
+floating point: a program that has used nothing starts with MXCSR 0x1f80, read back after its first state is loaded (every exception masked)
+memory for programs: 244736 frames of 4 KiB, 0x3200000..0x3ee00000
+file from the loader: Tailorbird (221392 bytes at 0x286c000)
+file from the loader: Surfbird (65304 bytes at 0x28a3000)
+file from the loader: clip.ppm (111008 bytes at 0x28b3000)
+file from the loader: clip.wav (614444 bytes at 0x28cf000)
+file from the loader: SolAverno (7907648 bytes at 0x2966000)
+file from the loader: G5Check (46152 bytes at 0x30f1000)
+command line: image=52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 propose_image=dbbe37072047aeb56902b7b9d113827f504585b1c531a9d1b22d701f8121ad28 edition=enterprise auto=SolAverno then=menu
+further protections: supervisor execution prevention not offered by this processor, supervisor access prevention not offered by this processor, user-mode instruction prevention not offered by this processor
+running image (code and read-only data), SHA-256: 52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 (measured; equal to the value the loader named)
+memory map replaced, read back from the page tables: 4511 pages of the kernel image, 2193 pages of the loader's files, 978944 KiB of frame memory, 0 KiB of device memory; writable and executable at once: 0
+self-test:
+  pass the kernel opens its own register and records the native method by measurement
+  pass the running image measures as the value the loader named
+  pass a register written by the Python implementation verifies to the same head
+  pass the register of the research-baseline exercise verifies to the same head
+  pass one changed byte in an earlier event is refused
+  pass an incomplete final line is refused
+  pass the kernel appends events and its own register verifies
+  pass an event with a malformed time or an undefined authority is refused and nothing is written
+  pass a derived capability has the same rights or fewer, and revocation reaches everything derived
+  pass the draft compact record form round-trips every event
+  note the same 13 events: 6027 bytes as JSON, 2962 bytes in the draft compact form
+  pass every state machine is a complete, well-formed table, equal to the published tables
+  pass from every running state an integrity fault leads to SAFE, and SAFE is left only by stopping
+  pass a task becomes DONE only from EXITED by a verified result
+  pass the native ACR guards replay the scenario register (82 events, every kind) without a problem
+  pass no combination of roles hands a model or a program the means to start ACR use, administer or change the system
+  pass revoking a grant takes back what was handed on from it, in every holder
+  pass no memory is both writable and executable
+  pass code is executable and not writable
+  pass read-only data is neither writable nor executable
+  pass data is writable and not executable
+  pass address zero is not mapped, nor anything below the image
+  pass what is mapped is the kernel image, the loader's files read-only, and frame memory that is never executable; nothing else, each at its own address, none of it for user mode
+  pass every further protection the processor offers is on
+  pass a frame is handed out to one holder, comes back zeroed, cannot be given back twice, and memory outside the pool is not a frame
+  pass the kernel's heap gives each holder its own block and uses freed blocks again instead of new memory
+  pass a write to kernel code is refused by the processor
+  pass a write to read-only data is refused by the processor
+  pass executing an instruction that lies in writable data is refused by the processor
+  pass a read near address zero is refused by the processor
+  pass control: a write to ordinary data is allowed, so the probe can tell the difference
+  pass a write to the interrupt table is refused by the processor
+  pass a write to the segment table and task state segment is refused by the processor
+  pass a read of the page below each of the six stacks is refused by the processor
+  pass memory the kernel does not use is not mapped: the text display, the low mebibyte, what lies above the frame memory, and where devices are
+  pass frame memory is writable by the kernel and an instruction in it is refused by the processor
+  pass the timer interrupts and the tick count advances
+  pass a task not heard from within its quiet limit is LOST at the next sweep; one that reports is not; a claimed result that differs is FAILED
+  pass the system is OPERATIONAL after a verification that passed, and only then
+  pass an event the guards refuse leaves the register unchanged
+  note 13 processes ran for 25 timer periods; the timer took the processor back 25 times
+  pass a program runs in user mode in its own address space, writes through a system call and exits; the kernel kept what it wrote
+  pass a program that yields is resumed where it left off, three times
+  pass two programs that never yield are each preempted by the timer, at least three times, and each finishes
+  pass each of the two wrote its own number at the same address and found it unchanged: their memory is separate
+  pass a program's read of kernel memory is refused by the processor and ends that program only
+  pass a program's write to kernel memory is refused by the processor
+  pass an instruction reserved to the kernel is refused in user mode
+  pass a program reaches no device port
+  pass a program cannot execute its own writable data
+  pass a program that exhausts its stack meets the absent page below it and is ended
+  pass a system call that names kernel memory, unmapped memory or an impossible length is refused, and so is an undefined call
+  pass a program without a capability for the console cannot write to it
+  pass a program that never yields and never ends is stopped by the kernel when its budget is spent
+  pass in every address space a program reaches three pages, none both writable and executable, no kernel page, and the page below its stack is absent
+  pass no page of memory belongs to two processes
+  pass after all of it the kernel is in its own address space and its code and read-only data measure as before
+  pass every process is a task in the kernel's register: six DONE by the kernel's own reading of the output, six FAILED, one STOPPED
+  pass a task is not DONE on a claim: completion that names no result in the record is refused
+device on the bus: 00:00.0 maker 8086 device 29c0 class 06.00 line 255
+device on the bus: 00:01.0 maker 1234 device 1111 class 03.00 line 255
+device on the bus: 00:02.0 maker 8086 device 2415 class 04.01 line 11
+device on the bus: 00:1f.0 maker 8086 device 2918 class 06.01 line 255
+device on the bus: 00:1f.2 maker 8086 device 2922 class 01.06 line 10
+device on the bus: 00:1f.3 maker 8086 device 2930 class 0c.05 line 10
+display: Bochs, 1920x1080, 2 page(s), 16384 KiB of its memory mapped at 0x80000000
+display memory: 4050 of the 4050 pages a picture is written to are mapped write-combining, read back from the kernel's tables
+display: a program that asks draws on the page that is not shown, and the kernel shows it when it is finished
+elapsed clock: delivered PIT interrupts (elapsed time can be lost under load)
+keyboard: a PS/2 controller answered
+sound: an AC'97 device, 48000 pairs of 16-bit samples a second
+music: no FM synthesiser
+  pass the kernel's device mappings account for exactly the display and elapsed clock in use
+  note refused group single-unknown: refused true, free frames 244719 before and 244719 after
+  pass rejected batch returns the frames of every member
+  note refused group valid-then-unknown: refused true, free frames 244719 before and 244719 after
+  pass rejected batch returns the frames of every member
+  note refused group capacity-plus-one: refused true, free frames 244719 before and 244719 after
+  pass rejected batch returns the frames of every member
+  note stop key while running: end Some(Stopped), task Some(Stopped), after 7 timer periods
+  pass the stop key ends a program that never yields, long before its budget
+  pass a program the person stopped is STOPPED in the kernel's task table, as it is in what the kernel observed of it
+  note sleep of 50 ms: None, end Some(Exited(0)), idle 51 of 52 timer periods
+  pass a program that sleeps 50 ms observes its full deadline and a successful return
+  note key while waiting: None, end Some(Exited(0)), idle 21 of 22 timer periods, 8 calls
+  pass a program waiting in a read of the keyboard is woken by each key's interrupt and reads the keys in order: it idled until the first and exited 0 on the third
+  note stop key while asleep: None, end Some(Stopped), idle 13 of 14 timer periods, syscall count 1, free frames 244719 before and 244719 after, task Some(Stopped)
+  pass the stop key ends a program that is asleep (for the longest sleep accepted: its deadline does not overflow) at once, and all its memory comes back
+  note stop key while waiting for a key: None, end Some(Stopped), idle 11 of 12 timer periods, 6 calls
+  pass the stop key ends a program that waits in a read of the keyboard; it had read Ctrl and Alt and was never handed Delete; all its memory comes back
+  pass a stop key pressed before a program is started does not stop it
+  note a 32-byte name: Ok(Some(Exited(0))); frames free 244719 before, 244719 after
+  pass a program under a name of 32 bytes is admitted and runs to its end
+  note a 33-byte name: Err("the program could not be admitted as a task"); frames free 244719 before, 244719 after
+  pass a program under a name of 33 bytes is refused admission as a task
+  pass a program that cannot be admitted as a task leaves no memory behind: as many frames are free after as before
+starting SolAverno (7907648 bytes, SHA-256 8e32056da89dd12003de693670a0378556a324e8433318d3dc32dfad5c158f51)
+SOL NATIVE SKY AND 17 MATCAPS READY
+SOL DEMON REVIEW PASS
+SOL PILOT vertices 10000 triangles 14040
+SOL COUPE vertices 7206 triangles 8348
+SOL LOCAL vertices 1792 triangles 2476
+SOL GARGOYLE vertices 2236 triangles 2660
+SOL IMP vertices 1288 triangles 1680
+SOL POOL vertices 23806 triangles 26607 max-piece 1064
+SOL VEHICLE PASS 120 Hz, five drives, full stop
+SOL MOTION PASS
+SOL FOOT PASS
+SOL STREET PASS
+SOL LEGACY FIXTURE PASS gentle 19 graze 55 square 99 SUV 125
+SOL QUESTS PASS
+SOL CITY IMPULSES PASS center, offset, heavier target, miss, chain
+SOL LAP ticks 1367 travel cm 28039 end x 226 z 2798
+SOL VALET ticks 782 end x 12049 z 7735
+SOL BRIDGES driven 14 directional crossings
+SOL CITY PASS
+SOL SPIRE PASS 31 buildings 1 lobby
+SOL COUNCIL PASS 4 stations 9 circles 1 council
+SOL SELFTEST PASS
+SOUND PCM 48000
+SOL AUDIO FREE BYTES 14336 queued 0
+SOL READY 1920x1080
+SOL frame 1 tick 0 keys 0 0 0 0 0
+SOL PLATE 1
+SOL frame 20 tick 19 keys 0 1 0 0 0
+SOL frame 21 tick 20 keys 0 1 0 0 0 avg_us 36844
+SOL PLATE 2
+SOL frame 41 tick 45 keys 0 1 0 0 0 avg_us 39493
+SOL PLATE 3
+SOL frame 61 tick 65 keys 0 1 23 0 0 avg_us 33044
+SOL PLATE 4
+SOL JOB ACTIVE
+SOL frame 81 tick 85 keys 0 1 25 0 0 avg_us 33394
+SOL PLATE 5
+SOL frame 101 tick 105 keys 0 1 0 0 0 avg_us 33394
+SOL PLATE 6
+SOL CONTACT READY
+SOL frame 121 tick 125 keys 0 1 0 0 0 avg_us 33394
+SOL PLATE 7
+SOL frame 141 tick 145 keys 0 1 0 0 0 avg_us 33244
+SOL PLATE 8
+SOL frame 161 tick 165 keys 0 1 0 0 0 avg_us 33394
+SOL PLATE 9
+SOL frame 181 tick 185 keys 0 1 0 0 0 avg_us 33444
+SOL PLATE 10
+SOL CONTACT READY
+SOL frame 201 tick 205 keys 0 1 0 0 0 avg_us 33344
+SOL PLATE 11
+SOL frame 221 tick 225 keys 0 1 0 0 0 avg_us 34694
+SOL PLATE 12
+SOL frame 241 tick 249 keys 0 1 0 0 0 avg_us 39094
+SOL PLATE 13
+SOL frame 261 tick 269 keys 0 1 0 0 0 avg_us 32045
+SOL PLATE 14
+SOL frame 281 tick 289 keys 0 1 0 0 0 avg_us 33244
+SOL PLATE 15
+SOL frame 301 tick 309 keys 0 1 0 0 0 avg_us 36644
+SOL PLATE 16
+SOL frame 321 tick 335 keys 0 1 0 0 0 avg_us 43143
+SOL PLATE 17
+SOL PLATE 18
+SOL frame 341 tick 360 keys 0 1 0 0 0 avg_us 39394
+SOL PLATE 19
+SOL frame 361 tick 380 keys 0 1 0 0 0 avg_us 32395
+SOL PLATE 0
+SOL frame 374 tick 393 keys 0 0 0 0 0
+SOL TAPE BEGIN
+SOL frame 378 tick 397 keys 0 1 0 0 0
+SOL frame 381 tick 400 keys 0 1 2 0 0 avg_us 33744
+SOL frame 401 tick 420 keys 0 1 14 0 0 avg_us 27945
+SOL COST 30 0 0 0 0 0 24596 1033 1999 0
+SOL frame 421 tick 440 keys 0 1 27 0 0 avg_us 33694
+SOL COST 60 0 0 0 0 0 33428 1166 2932 66
+SOL frame 441 tick 460 keys 0 1 38 0 0 avg_us 37294
+SOL frame 461 tick 480 keys 0 1 20 0 0 avg_us 28595
+SOL COST 90 0 0 0 0 0 25629 1066 1933 0
+SOL frame 481 tick 500 keys 0 1 0 0 0 avg_us 30045
+SOL COST 120 0 0 0 0 0 25729 1099 2099 33
+SOL frame 501 tick 520 keys 0 1 8 0 0 avg_us 28195
+SOL frame 521 tick 540 keys 0 1 21 0 0 avg_us 26445
+SOL COST 150 0 0 0 0 0 23363 933 2099 33
+SOL frame 541 tick 560 keys 0 1 5 0 0 avg_us 25646
+SOL COST 180 0 0 0 0 0 28029 1366 2499 33
+SOL TAPE DONE
+SOL frame 557 tick 576 keys 0 2 0 0 0
+SOL frame 561 tick 580 keys 0 2 0 0 0 avg_us 39793
+SOL frame 572 tick 594 keys 512 0 0 0 0
+SOL frame 578 tick 600 keys 2 0 0 0 0
+SOL frame 581 tick 603 keys 0 0 0 0 0 avg_us 36994
+SOL frame 584 tick 606 keys 2 0 0 0 0
+SOL frame 590 tick 612 keys 32 1 0 0 0
+SOL frame 601 tick 624 keys 0 1 0 0 0 avg_us 35444
+SOL frame 612 tick 638 keys 131072 1 0 0 0
+SOL frame 618 tick 644 keys 16 1 0 0 0
+SOL frame 621 tick 647 keys 0 1 0 0 0 avg_us 36844
+SOL frame 634 tick 660 keys 32 1 0 0 0
+SOL frame 641 tick 667 keys 0 1 0 0 0 avg_us 34394
+SOL frame 661 tick 688 keys 0 1 0 0 0 avg_us 35894
+SOL frame 681 tick 708 keys 0 1 0 0 0 avg_us 32495
+SOL frame 701 tick 728 keys 0 1 0 0 0 avg_us 34094
+SOL frame 721 tick 755 keys 0 1 0 0 0 avg_us 46392
+SOL frame 741 tick 783 keys 0 1 0 0 0 avg_us 46042
+SOL frame 761 tick 803 keys 0 1 0 0 0 avg_us 31645
+SOL frame 766 tick 808 keys 16384 1 0 0 0
+SOL frame 781 tick 823 keys 0 1 0 0 0 avg_us 32445
+SOL ESC
+SolAverno ended DONE: exit 0 after 28 s; 19732 system calls; 788 frames shown (27.3 a second); the processor idled 15% of the time; 40554 ms of sound played, the device ran out of sound 0 time(s); 0 music register writes so far, the latest 0 ms late; 15227 pages at the end, 4050 of them the display's, 0 both writable and executable; 11213 frames given back, 244719 free before and 244719 after; the store holds 0 file(s), 0 bytes
+desktop: 1920x1080 at 1x UI scale
