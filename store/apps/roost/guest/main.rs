@@ -3,6 +3,7 @@
 #![deny(unsafe_op_in_unsafe_fn)]
 //! Native terminal for the PCP OS research image with an Ethernet grant.
 use pcp_guest::{call, exit, log, open, sleep_us, time_us, Display};
+mod attend;
 #[cfg(roost_references)]
 mod citation;
 mod composer;
@@ -136,6 +137,13 @@ fn terminal(d: &mut Buffers, display: &mut Display) -> Option<()> {
         return None;
     }
     trace("JOIN", seats.me as u64, roster.seq);
+    if let Some(name) = option_env!("ROOST_FOLLOW") {
+        let peer = seats
+            .names
+            .iter()
+            .position(|s| *s == name && !s.is_empty())?;
+        return attend::observe(d, display, seats.me, peer, roster.seq);
+    }
     let mut view = Focus::new(roster.seq);
     let mut dirty = true;
     let mut shown = 0;

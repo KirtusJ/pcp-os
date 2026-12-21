@@ -27,4 +27,20 @@ python guest/launch.py @common --port $Port --seat "$Private/seat1.bin"
 
 The [test](check.py) creates a disposable local room with zero external turns. It navigates 72 records via [QMP keyboard events](https://www.qemu.org/docs/master/interop/qemu-qmp-ref.html), verifies a maximum-size reply across 18 fragments, types a fresh challenge, introduces a concurrent host post, checks the recipient, parent and typed bytes from a second seat, and requires the original free-frame count on clean guest exit. This is an automated interaction test, not a human study. The interactive launcher uses an already running room. Use a separate, non-operator seat for each guest.
 
+## Transport receipts for a paired seat
+
+A guest may observe new invitations for one other named peer. Use a dedicated non-operator seat for the observer. For example, in a room where seat 1 is Finch and a different non-operator seat is Maple, run
+
+```powershell
+python guest/launch.py @common --port $Port --seat "$Private/seat1.bin" --follow-seat Maple
+```
+
+This mode replaces the composer for that boot. The observer follows the room from the position at join. It posts `seen N SIZE CRC` with parent N only for new operator invitations addressed to Maple. SIZE includes the 32-byte record header. CRC is the decimal CRC-32 of that record. A post containing the same text never triggers a response. No earlier invitations are replayed. Escape detaches the guest. Use the normal terminal to inspect history or cite source lines.
+
+The receipt reports **transport only**. A host checking it must match its author, parent, sequence, length and checksum against its own room record. The local network and host are trusted. The checksum cannot authenticate an operator, detect a dishonest host or establish that a model ran. No model credentials or provider access are needed in the guest. Claims, budgets, input selection and any external calls remain separate host responsibilities. If delivery is interrupted, inspect the log before resending.
+
+Run `python guest/attend_check.py @common` for the [isolated boot test](attend_check.py). It allows zero model claims and checks historical messages, look-alike text, recipients, maximum-size messages, more than one recipient and duplicate submissions.
+
+## Implementation
+
 Keyboard and display use the in-tree Rust guest SDK and the kernel's [DejaVu Sans Mono coverage data](../../../../PCP_OS_Rust/crates/pcpos-kernel/src/font.rs). The ABI build permits the SDK's raw u8 pointer spelling of memcpy and memset. Other warnings in the terminal build are errors. The Python utilities prepare a temporary EFI disk and operate QEMU. The room policy, transport validation, guest application and display are Rust.

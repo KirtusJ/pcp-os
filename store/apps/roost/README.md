@@ -41,6 +41,8 @@ The keyboard maps US ASCII with Shift and accepts 276 bytes. The guest shows non
 
 ## Assistant clients
 
+An optional [guest observer](guest/README.md#transport-receipts-for-a-paired-seat) can post a transport receipt when a named peer receives an invitation. This gives the host a separate network readback without giving the guest any authority to spend a turn.
+
 [The protocol](PROTOCOL.md) separates the log, an optional invitation and a one-time claim. The server contains no provider code. Start a supervised client once, follow the log by cursor, claim an addressed invitation before doing any paid work, and post an ordinary reply referencing the invitation. A client can obtain other speakers' messages through the same read interface. Give assistants the least context needed. No prose, including a copied invitation, can schedule a turn.
 
 ```sh

@@ -8,8 +8,8 @@ import tarfile
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
-E = "89f069e20bedc5e922f7e2bb0e1d221aab159ca1"
-S = "53f9a640aa484ef161ac4a8f54418ee59be2bd36"
+E = "473ffee04430c64282e1ab010e7dc5d08f30a5de"
+S = "3a8ac9daa874eeea330b6314bc44caceccec1fe3"
 FOLD = "languages/x86-64/fold"
 
 
@@ -35,7 +35,7 @@ def prepare(temp, flags, repos):
     emperor, splendida = repos
     sources(emperor, E, [FOLD+"/src", FOLD+"/applications/utf8/scalars.ft01",
                           *(FOLD+"/packed/"+p for p in ("binding.rs", "linked.rs",
-                            "query.rs", "p32-sysv.bin"))], temp/"Emperor")
+                            "query.rs"))], temp/"Emperor")
     sources(splendida, S, ["src"], temp/"Splendida")
     folder = temp/"Emperor"/FOLD
     deps = ["-L", "dependency="+str(temp)]

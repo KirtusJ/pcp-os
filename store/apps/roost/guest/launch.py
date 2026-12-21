@@ -39,7 +39,7 @@ def digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def build(t, rustc, sources=None):
+def build(t, rustc, sources=None, follow=None):
     ticket = t / "ticket"
     ticket.write_bytes(secrets.token_bytes(16))
     out = t / "console.elf"
@@ -58,9 +58,14 @@ def build(t, rustc, sources=None):
     if sources is not None:
         from references import prepare
         extra, env = prepare(t, flags, sources)
+    build_env = dict(os.environ, ROOST_TICKET=str(ticket), **env)
+    build_env.pop("ROOST_FOLLOW", None)
+    if follow is not None:
+        check(re.fullmatch("[A-Za-z][A-Za-z0-9-]{0,15}", follow), "invalid seat")
+        build_env["ROOST_FOLLOW"] = follow
     sp.run(flags + extra + ["--extern", "pcp_guest=" + str(lib), "-Clink-arg=-T" + str(layout),
                     HERE / "main.rs", "-o", out], cwd=t, check=True, timeout=75,
-           env=dict(os.environ, ROOST_TICKET=str(ticket), **env))
+           env=build_env)
     return ticket, out
 
 
@@ -177,7 +182,9 @@ def session(args, interactive=False):
           "temporary image reserve")
     with tempfile.TemporaryDirectory(prefix="pcp-roost-") as temp:
         t = Path(temp)
-        ticket, elf = build(t, args.rustc, args.references)
+        follow = getattr(args, "follow_seat", None)
+        check(not (follow and args.references), "observer and interactive mode are separate")
+        ticket, elf = build(t, args.rustc, args.references, follow)
         pin = digest(elf)
         disk(t, args, elf, pin)
         cable = vm = None
@@ -204,7 +211,8 @@ def session(args, interactive=False):
                 vm = sp.Popen(qcmd, cwd=t, stdin=sp.PIPE, stdout=sp.PIPE, stderr=log,
                                creationflags=HIDDEN)
                 q = Monitor(vm, t)
-                q.wait(r"^ROOST DRAW [0-9]+ 0$", 95)
+                pattern = r"^ROOST FOLLOW [1-7] [1-7]$" if follow else r"^ROOST DRAW [0-9]+ 0$"
+                q.wait(pattern, 95)
                 buf = q.log()
                 check("PCP virtual Ethernet handoff OK" in buf and
                       (args.kernel_pin[1] + " (measured; equal") in buf and
@@ -232,6 +240,7 @@ def config(for_test=False):
                    help="optional checked source-line references using pinned local checkouts")
     flags = ["firmware", "qemu", "image", "kernel", "roost", "rustc"]
     if not for_test:
+        p.add_argument("--follow-seat", help="issue transport receipts for one room member")
         flags.append("seat")
         p.add_argument("--port", required=True, type=int)
     for flag in flags:

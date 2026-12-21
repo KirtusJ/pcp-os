@@ -1,9 +1,34 @@
 """Headless PCP OS exercise on an isolated room. No network model requests."""
+import hashlib
 import re
 import struct
 
 from check import room, require_read
 from launch import config, session, check
+
+
+def check_text(image):
+    """Inspect the exact local ELF handed to the guest, without running it here."""
+    check(image[:6] == b"\x7fELF\x02\x01", "ELF64")
+    start, = struct.unpack_from("<Q", image, 32)
+    stride, count = struct.unpack_from("<HH", image, 54)
+    check(56 <= stride and 0 < count and start + stride * count <= len(image),
+          "program headers")
+    flags = []
+    matches = []
+    for offset in range(len(image) - 69 + 1):
+        digest = hashlib.sha256(image[offset:offset+69]).hexdigest()
+        if digest == "1766a8fe1a0c57098b10da12d9386ef47c699b9f036392c54856da5407181b6a":
+            matches.append(offset)
+    check(len(matches) == 1, "P32F count")
+    for i in range(count):
+        tag, mode, pos, _, _, size, _, _ = struct.unpack_from("<II6Q", image, start + stride*i)
+        if tag == 1 and pos <= matches[0] and matches[0]+69 <= pos+size:
+            check(pos+size <= len(image), "ELF segment length")
+            flags.append(mode)
+    check(flags == [5], "P32F must be in one readable executable load segment")
+    print("One 69-byte P32F System V leaf in the ELF text")
+    return matches[0]
 
 
 def exercise(args):
@@ -22,6 +47,17 @@ def exercise(args):
         check(int(cli(2, "post", 42, 0, body=data)) == 42, "record number")
 
         with session(args) as q:
+            elf = (q.t / "console.elf").read_bytes()
+            at = check_text(elf)
+            # A changed copy is data only. It never reaches the VM.
+            changed = bytearray(elf)
+            changed[at + 20] ^= 1
+            try:
+                check_text(changed)
+            except ValueError as reason:
+                check(str(reason) == "P32F count", "unexpected refusal")
+            else:
+                raise ValueError("changed copy passed")
             check(require_read(q, cli, 42)[32:] == data, "ingress")
             q.wait(r"^ROOST DRAW 42 0$")
             for c in "fix this":
