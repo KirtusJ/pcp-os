@@ -1,4 +1,9 @@
 #![forbid(unsafe_code)]
+mod cable;
+#[cfg(test)]
+#[path = "../guest/composer.rs"]
+mod composer;
+mod link;
 mod room;
 mod service;
 mod wire;
@@ -13,6 +18,7 @@ fn fail(s: &str) -> Box<dyn std::error::Error + Send + Sync> {
 const HELP: &str = "roost init NEW_PRIVATE_DIR OPERATOR PEER...
 roost serve DIR PORT SECONDS CLAIMS_PER_PEER
 roost PORT SEAT list | last | halt | next AFTER | claim ID
+roost PORT SEAT cable PRIVATE_TICKET_FILE
 roost PORT SEAT read AFTER [LIMIT] | watch AFTER
 roost PORT SEAT post SUBMISSION_ID PARENT_OR_ZERO < text
 roost PORT SEAT ask SUBMISSION_ID NAME[,NAME...] < text
@@ -42,6 +48,7 @@ fn run() -> Result<()> {
     let mut h = Header::default();
     let mut text = Vec::new();
     match cmd {
+        ["cable", ticket] => return cable::run(c, ticket),
         ["list"] => {
             let (me, roster, tip) = c.roster()?;
             println!("{} #{} {}", roster[me as usize], tip, roster.join(" "));

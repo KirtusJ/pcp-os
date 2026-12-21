@@ -287,6 +287,111 @@ mod tests {
         Room::open(d, Duration::from_secs(45), 1).unwrap()
     }
     #[test]
+    fn concurrent_redelivery() {
+        use crate::service::{self, Client};
+        use std::{net::TcpListener, sync::Barrier, thread};
+        // Put exactly the real payload and index in a transaction. The cut is
+        // deliberate. Neither the abort nor the commit produces a client ACK.
+        for committed in [false, true] {
+            let d = demo();
+            let mut db = open(&d);
+            let x = posted(72, 0, b"entry-a");
+            let y = posted(72, 0, b"entry-b");
+            if committed {
+                drop(db.handle(1, &x).unwrap());
+            } else {
+                let w = db.db.begin_write().unwrap();
+                let exact = encode(
+                    Header {
+                        actor: 1,
+                        seq: 1,
+                        ..Header::parse(&x).unwrap()
+                    },
+                    &x[HEAD..],
+                );
+                w.open_table(LOG)
+                    .unwrap()
+                    .insert(1, exact.as_slice())
+                    .unwrap();
+                w.open_table(REQUEST)
+                    .unwrap()
+                    .insert(index(1, 72), 1)
+                    .unwrap();
+                w.abort().unwrap();
+            }
+            let svc = TcpListener::bind(service::local(0)).unwrap();
+            let port = svc.local_addr().unwrap().port();
+            let server = thread::spawn(move || service::serve(svc, db).unwrap());
+            let client =
+                |i| Client::new(port, d.join(format!("seat{i}.bin")).to_str().unwrap()).unwrap();
+            let barrier = Barrier::new(2);
+            let race = |p: &[u8]| {
+                let c = client(1);
+                barrier.wait();
+                c.exchange(p).unwrap()
+            };
+            let (left, right) = thread::scope(|pool| {
+                let a = pool.spawn(|| race(&x));
+                let b = pool.spawn(|| race(&y));
+                (a.join().unwrap(), b.join().unwrap())
+            });
+            let (good, bad) = if left == receipt(1) {
+                assert!(rejected(&right));
+                (&x, &y)
+            } else {
+                assert!(!committed);
+                assert!(rejected(&left));
+                assert_eq!(right, receipt(1));
+                (&y, &x)
+            };
+            assert_eq!(client(0).exchange(&req(HALT, 0)).unwrap(), receipt(1));
+            server.join().unwrap();
+            let mut db = open(&d);
+            assert_eq!(db.handle(1, good).unwrap(), receipt(1));
+            assert!(rejected(&db.handle(1, bad).unwrap()));
+            assert_eq!(
+                db.handle(1, &posted(73, 0, &bad[HEAD..])).unwrap(),
+                receipt(2)
+            );
+            assert_eq!(&db.handle(0, &req(READ, 0)).unwrap()[HEAD..], &good[HEAD..]);
+            assert_eq!(&db.handle(0, &req(READ, 1)).unwrap()[HEAD..], &bad[HEAD..]);
+            assert_eq!(db.last, 2);
+            drop(db);
+            std::fs::remove_dir_all(d).unwrap()
+        }
+    }
+    #[test]
+    fn split_frames_over_tcp() {
+        use crate::service::{self, Client};
+        use std::{
+            io::Write,
+            net::{TcpListener, TcpStream},
+            thread,
+        };
+        let d = demo();
+        let db = open(&d);
+        let svc = TcpListener::bind(service::local(0)).unwrap();
+        let port = svc.local_addr().unwrap().port();
+        let server = thread::spawn(move || service::serve(svc, db).unwrap());
+        let mut bytes = std::fs::read(d.join("seat1.bin")).unwrap();
+        bytes.extend_from_slice(&posted(8, 0, b"split"));
+        let mut stream = TcpStream::connect(service::local(port)).unwrap();
+        stream
+            .set_read_timeout(Some(Duration::from_secs(3)))
+            .unwrap();
+        stream
+            .write_all(&(bytes.len() as u32).to_be_bytes())
+            .unwrap();
+        // Deliberately deliver data well after the header was ready.
+        thread::sleep(Duration::from_millis(80));
+        stream.write_all(&bytes).unwrap();
+        assert_eq!(service::recv(&mut stream, HEAD, MAX).unwrap(), receipt(1));
+        let c = Client::new(port, d.join("seat0.bin").to_str().unwrap()).unwrap();
+        assert_eq!(c.exchange(&req(HALT, 0)).unwrap(), receipt(1));
+        server.join().unwrap();
+        std::fs::remove_dir_all(d).unwrap()
+    }
+    #[test]
     fn lost_ack_recovery() {
         let d = demo();
         let m = posted(92, 0, b"alpha");
