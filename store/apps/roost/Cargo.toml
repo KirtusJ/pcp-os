@@ -1,0 +1,14 @@
+[package]
+name = "roost"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "A shared room for PCP OS guest and desktop peers"
+
+[dependencies]
+redb = "=4.6.0"
+getrandom = "0.2.16"
+
+[profile.release]
+overflow-checks = true
+strip = true
