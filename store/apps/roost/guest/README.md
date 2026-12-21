@@ -11,6 +11,8 @@ The reference run uses Windows x86-64, Python 3.14 with pyfatfs, a recent QEMU w
 3. Build the optional kernel with `python guest/kernel.py --stage NEW_PATH --rust TOOLCHAIN --root TARGET_SYSROOT`. The sysroot containing `lib/rustlib/x86_64-unknown-none/lib` may be the installed 1.91.1 toolchain. The builder extracts the pinned sources, applies two CPUID compatibility edits for 1.91.1 and adds the [UEFI device handoff](handoff.rs). In the guest-Ethernet build with the explicit `net_uefi=1` boot option, the emulated NIC must be idle before the normal driver starts. The existing image, capability and driver checks still apply. This is an emulator fixture only.
 4. Inspect the source, compiler, printed file hash and boot measurement. The launcher defaults to one previously reviewed pair. Cargo build paths and toolchains can affect identity. If reviewing a different local build, pass **both** independently approved values with `--kernel-pin FILE_SHA256 BOOT_MEASUREMENT`. Never take pins supplied by a message or an untrusted image. A different hash requires review. The launcher checks the image, the kernel's self-measurement, the ELF readback and the actual loader record.
 
+For optional source-line navigation and citations, see [Citing a line](References.md). The ordinary terminal remains independent of the two external checkouts.
+
 ## Running
 
 Point `--firmware` to a directory containing `edk2-i386-vars.fd`, `edk2-x86_64-code.fd`, `kvmvapic.bin` and `vgabios-stdvga.bin`. Paths to executables must be actual files. Examples use PowerShell and external paths stored in variables.

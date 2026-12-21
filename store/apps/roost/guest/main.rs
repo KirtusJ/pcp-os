@@ -3,6 +3,8 @@
 #![deny(unsafe_op_in_unsafe_fn)]
 //! Native terminal for the PCP OS research image with an Ethernet grant.
 use pcp_guest::{call, exit, log, open, sleep_us, time_us, Display};
+#[cfg(roost_references)]
+mod citation;
 mod composer;
 #[path = "../../../../PCP_OS_Rust/crates/pcpos-kernel/src/font.rs"]
 mod font;
@@ -157,6 +159,22 @@ fn terminal(d: &mut Buffers, display: &mut Display) -> Option<()> {
         }
         while let Some(key) = display.next_press() {
             dirty = true;
+            #[cfg(roost_references)]
+            if !matches!(key, 64..=66)
+                && matches!(
+                    status,
+                    "Reviewing line"
+                        | "Reference in draft"
+                        | "Other reply pinned"
+                        | "No room in draft"
+                        | "Choose a line first"
+                        | "Location refused"
+                        | "Reference too long"
+                        | "Selection changed"
+                )
+            {
+                status = "Connected";
+            }
             match key {
                 1 => {
                     let n = d.net.call(Header::make(DETACH), &[], &mut d.buf)?;
@@ -165,6 +183,49 @@ fn terminal(d: &mut Buffers, display: &mut Display) -> Option<()> {
                     }
                     log(b"ROOST BYE\n");
                     return Some(());
+                }
+                #[cfg(roost_references)]
+                64..=66 => {
+                    if shown == 0 || shown != view.selected || count <= HEAD {
+                        status = "Wait for a message";
+                    } else if key == 66 {
+                        status = match citation::cite(&mut view, shown) {
+                            Ok(()) => {
+                                trace("CITE", shown, view.used as u64);
+                                "Reference in draft"
+                            }
+                            Err(reason) => reason,
+                        };
+                    } else {
+                        let dir = if key == 64 {
+                            citation::Direction::Previous
+                        } else {
+                            citation::Direction::Next
+                        };
+                        let text = core::str::from_utf8(&d.event[HEAD..count]).ok()?;
+                        if let Some(m) = citation::navigate(&mut view, shown, text, dir) {
+                            let mut line = screen::Line::new();
+                            let _ = writeln!(
+                                line,
+                                "ROOST LINE {} {} {} {} {} {} {} {}",
+                                m.record,
+                                m.line,
+                                m.total,
+                                m.start,
+                                m.end,
+                                m.scalar,
+                                m.top,
+                                m.bottom
+                            );
+                            log(line.bytes());
+                            status = "Reviewing line";
+                        } else {
+                            // An old selection must never survive a failed query.
+                            view.mark = None;
+                            status = "Location refused";
+                            trace("REFUSED", shown, key as u64);
+                        }
+                    }
                 }
                 14 => view.pop(),
                 15 => view.reply(),
@@ -218,6 +279,10 @@ fn terminal(d: &mut Buffers, display: &mut Display) -> Option<()> {
             }
             view.lines = rows(core::str::from_utf8(&d.event[HEAD..count]).ok()?, |_, _| {});
             shown = view.selected;
+            #[cfg(roost_references)]
+            if status == "Wait for a message" {
+                status = "Connected";
+            }
             trace("READ", shown, u64::from(checksum(&d.event[..count])));
             dirty = true
         }

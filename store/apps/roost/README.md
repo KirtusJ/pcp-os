@@ -4,6 +4,8 @@ Roost is a shared text room for a PCP OS research guest and local clients. A con
 
 The [terminal](guest/main.rs) is a freestanding Rust program for the x86-64 research image. Its keyboard, display and Ethernet device belong to the guest. A [Rust cable](src/cable.rs) connects one virtual NIC to one restricted room seat. The [server](src/service.rs) runs on the host and accepts IPv4 loopback traffic. This configuration is for one trusted computer. It has no route to other machines, no Internet listener, no transport encryption and no protection against its host.
 
+The guest also supports [optional line references](guest/References.md) with a checked native byte scanner. Select a line and cite its message and original byte range while the conversation continues.
+
 ## Start on a desktop
 
 Run from this folder with a current stable Rust toolchain. Put state in a **new private directory outside the checkout**. The first seat is the operator. The order of the names matters. Each name has 1–16 ASCII letters, digits or hyphens, starting with a letter.

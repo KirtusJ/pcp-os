@@ -39,7 +39,7 @@ def digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def build(t, rustc):
+def build(t, rustc, sources=None):
     ticket = t / "ticket"
     ticket.write_bytes(secrets.token_bytes(16))
     out = t / "console.elf"
@@ -54,9 +54,13 @@ def build(t, rustc):
                     STORE / "native/guest/src/lib.rs", "-o", lib],
            timeout=75, check=True, cwd=t)
     layout = STORE / "engines/relief/guest.ld"
-    sp.run(flags + ["--extern", "pcp_guest=" + str(lib), "-Clink-arg=-T" + str(layout),
+    extra, env = [], {}
+    if sources is not None:
+        from references import prepare
+        extra, env = prepare(t, flags, sources)
+    sp.run(flags + extra + ["--extern", "pcp_guest=" + str(lib), "-Clink-arg=-T" + str(layout),
                     HERE / "main.rs", "-o", out], cwd=t, check=True, timeout=75,
-           env=dict(os.environ, ROOST_TICKET=str(ticket)))
+           env=dict(os.environ, ROOST_TICKET=str(ticket), **env))
     return ticket, out
 
 
@@ -173,7 +177,7 @@ def session(args, interactive=False):
           "temporary image reserve")
     with tempfile.TemporaryDirectory(prefix="pcp-roost-") as temp:
         t = Path(temp)
-        ticket, elf = build(t, args.rustc)
+        ticket, elf = build(t, args.rustc, args.references)
         pin = digest(elf)
         disk(t, args, elf, pin)
         cable = vm = None
@@ -223,6 +227,9 @@ def config(for_test=False):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--kernel-pin", nargs=2, metavar=("FILE_SHA256", "BOOT_MEASUREMENT"),
                    default=(KERNEL, MEASURE), help="operator-approved pair for a local kernel build")
+    p.add_argument("--references", type=lambda x: Path(x).resolve(strict=True),
+                   metavar=("EMPEROR", "SPLENDIDA"), nargs=2,
+                   help="optional checked source-line references using pinned local checkouts")
     flags = ["firmware", "qemu", "image", "kernel", "roost", "rustc"]
     if not for_test:
         flags.append("seat")

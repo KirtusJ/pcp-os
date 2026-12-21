@@ -238,6 +238,50 @@ mod tests {
             assert_eq!(&out[..n], &data[..n])
         }
     }
+    // Keep the rest of the validation satisfied so a different guard
+    // cannot accidentally explain a length refusal. No live I/O.
+    #[test]
+    fn checked_extents_before_receive() {
+        let mut f = [0; MTU];
+        let mut cases = 0;
+        for query in [true, false] {
+            for len in [HEAD, HEAD + 1, PART - 1, PART] {
+                let data = vec![51u8; len];
+                let t = [9; 16];
+                let n = Part::make(19, 0, &data, query)
+                    .unwrap()
+                    .frame(&mut f, &t, query);
+                assert_eq!(n, RECORD + len);
+                assert!(Part::parse(&f[..n], &t, query).is_some());
+                for (at, subtract) in [(16, 14), (38, 34), (68, RECORD)] {
+                    for off in [-1i32, 1i32] {
+                        let mut wrong = f;
+                        let size = (n - subtract) as i32 + off;
+                        put(&mut wrong, at, size as u16);
+                        put(&mut wrong, 24, 0);
+                        let c = check(sum(&wrong[14..34]));
+                        put(&mut wrong, 24, c);
+                        put(&mut wrong, 40, 0);
+                        let u = udp(&wrong[..n]);
+                        put(&mut wrong, 40, if u == 0 { u16::MAX } else { u });
+                        assert_eq!(check(sum(&wrong[14..34])), 0);
+                        assert_eq!(udp(&wrong[..n]), 0);
+                        // A full first reply fragment can legitimately announce
+                        // that another fragment follows. Wait for completion.
+                        if !query && len == PART && at == 68 && off == 1 {
+                            let p = Part::parse(&wrong[..n], &t, query).unwrap();
+                            let mut r = Receive::new(19);
+                            assert_eq!(r.accept(p, &mut [0; MAX]), Ok(None));
+                        } else {
+                            assert!(Part::parse(&wrong[..n], &t, query).is_none());
+                        }
+                        cases += 1
+                    }
+                }
+            }
+        }
+        assert_eq!(cases, 48);
+    }
     #[test]
     fn interrupted() {
         let data = [42; MAX];

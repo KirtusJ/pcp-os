@@ -2,6 +2,19 @@
 pub const WIDTH: usize = 92;
 pub const DRAFT: usize = 3 * WIDTH;
 pub const PAGE: usize = 17;
+/// A line in one immutable record. Byte ranges exclude LF and are half-open.
+/// Visual rows are used only to show the selection on this terminal.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Mark {
+    pub record: u64,
+    pub line: usize,
+    pub total: usize,
+    pub start: usize,
+    pub end: usize,
+    pub scalar: usize,
+    pub top: usize,
+    pub bottom: usize,
+}
 #[derive(Clone)]
 pub struct Focus {
     pub tip: u64,
@@ -12,6 +25,7 @@ pub struct Focus {
     pub buf: [u8; DRAFT],
     pub used: usize,
     pub target: u64,
+    pub mark: Option<Mark>,
 }
 impl Focus {
     pub fn new(n: u64) -> Self {
@@ -24,10 +38,12 @@ impl Focus {
             buf: [0; DRAFT],
             used: 0,
             target: 0,
+            mark: None,
         }
     }
     pub fn move_to(&mut self, i: u64) {
         let min = u64::from(self.tip > 0);
+        self.mark = None;
         self.selected = i.clamp(min, self.tip);
         self.first = 0;
         self.follow = self.selected == self.tip;
@@ -37,7 +53,12 @@ impl Focus {
             return false;
         }
         self.tip = new_tip;
-        if self.follow && self.used == 0 && self.target == 0 && self.first == 0 {
+        if self.follow
+            && self.used == 0
+            && self.target == 0
+            && self.first == 0
+            && self.mark.is_none()
+        {
             self.move_to(new_tip)
         } else {
             self.follow = false
@@ -45,6 +66,7 @@ impl Focus {
         true
     }
     pub fn page(&mut self, down: bool) {
+        self.mark = None;
         self.first = if down {
             (self.first + PAGE).min(self.lines.saturating_sub(1) / PAGE * PAGE)
         } else {

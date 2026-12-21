@@ -157,6 +157,13 @@ pub fn show(d: &mut Display, seats: &Seats, focus: &Focus, record: &[u8], status
         p.text(0, 506, b"Tab          Reply", SUB);
         p.text(0, 538, b"Enter        Send", SUB);
         p.text(0, 570, b"Esc          Exit", SUB);
+        #[cfg(roost_references)]
+        if focus.selected > 0 {
+            p.text(0, 622, b"F6 / F7      Line", ACCENT);
+            if focus.mark.is_some() {
+                p.text(0, 654, b"F8           Cite", ACCENT)
+            }
+        }
         p.box_at(220, 65, 960, 470, FRAME);
         if let Some(h) = Header::parse(record) {
             p.fmt(
@@ -184,7 +191,15 @@ pub fn show(d: &mut Display, seats: &Seats, focus: &Focus, record: &[u8], status
             let body = core::str::from_utf8(&record[HEAD..]).unwrap_or("");
             rows(body, |line, t| {
                 if (focus.first..focus.first + PAGE).contains(&line) {
-                    p.text(240, 121 + (line - focus.first) * 23, t, BODY)
+                    let y = 121 + (line - focus.first) * 23;
+                    let active = focus
+                        .mark
+                        .is_some_and(|m| m.record == h.seq && (m.top..m.bottom).contains(&line));
+                    if active {
+                        p.box_at(220, y - 1, 960, 23, 0x203e41);
+                        p.box_at(220, y - 1, 4, 23, ACCENT);
+                    }
+                    p.text(240, y, t, if active { ACCENT } else { BODY })
                 }
             });
         } else {
@@ -222,11 +237,23 @@ pub fn show(d: &mut Display, seats: &Seats, focus: &Focus, record: &[u8], status
                 ACCENT,
             )
         }
-        p.text(
-            220,
-            717,
-            b"ASCII keyboard    /    Unicode shown as escapes    /    Seats show membership",
-            SUB,
-        )
+        if let Some(m) = focus.mark {
+            p.fmt(
+                220,
+                717,
+                format_args!(
+                    "Source line {} / {}     Bytes {}..{}     Scalar {}     UTF-8",
+                    m.line, m.total, m.start, m.end, m.scalar
+                ),
+                ACCENT,
+            )
+        } else {
+            p.text(
+                220,
+                717,
+                b"ASCII keyboard    /    Unicode shown as escapes    /    Seats show membership",
+                SUB,
+            )
+        }
     })
 }
