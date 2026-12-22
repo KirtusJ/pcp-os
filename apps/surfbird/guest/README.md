@@ -6,7 +6,7 @@ An optional [local video and stereo audio replay](LOCAL_MEDIA.md) exercises the 
 
 The opt-in [verified HTTPS watch-page probe](HTTPS.md) uses guest-issued public DNS, TCP and TLS with the original hostname. It checks the HTTP response and HTML prefix and retains separate wrong-name and untrusted-issuer controls. Its [document reader](WATCH_DOCUMENT.md) displays the published page title and canonical address with native keyboard navigation.
 
-The [gateway build](GATEWAY.md) fetches one HTTPS page on a network restricted to a single named host, through the host's HTTPS proxy where there is one.
+The [browser build](BROWSER.md) opens public HTTPS sites as text and links, through the host's HTTPS proxy where there is one.
 
 ## Serial cable
 

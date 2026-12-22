@@ -4,12 +4,13 @@ extern crate alloc;
 pub(super) mod p256_wire;
 use super::Stream;
 use alloc::sync::Arc;
+#[cfg(not(feature = "browser"))]
 use core::{
     alloc::{GlobalAlloc, Layout},
     cell::UnsafeCell,
     sync::atomic::{AtomicUsize, Ordering},
-    time::Duration,
 };
+use core::time::Duration;
 use pcp_game_guest::{call, load, log, sleep_us, time_us};
 use rustls::{
     client::UnbufferedClientConnection, pki_types::UnixTime, time_provider::TimeProvider,
@@ -20,38 +21,42 @@ pub(super) const HOST: &str = "www.youtube.com";
 const REQUEST: &[u8] = b"GET /watch?v=M7lc1UVf-VE HTTP/1.1\r\nHost: www.youtube.com\r\nUser-Agent: Surfbird-native-HTTPS-probe/1\r\nAccept: text/html\r\nConnection: close\r\n\r\n";
 static mut DOCUMENT: [u8; surfbird_cable::watch_document::LIMIT] =
     [0; surfbird_cable::watch_document::LIMIT];
-const CAPACITY: usize = 3 * 1024 * 1024;
-#[repr(C, align(4096))]
-struct Heap {
-    bytes: UnsafeCell<[u8; CAPACITY]>,
-    next: AtomicUsize,
-}
-unsafe impl Sync for Heap {}
-unsafe impl GlobalAlloc for Heap {
-    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
-        if layout.align() > 4096 {
-            return core::ptr::null_mut();
-        }
-        let align = layout.align() - 1;
-        match self
-            .next
-            .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |old| {
-                ((old + align) & !align)
-                    .checked_add(layout.size())
-                    .filter(|end| *end <= CAPACITY)
-            }) {
-            Ok(old) => unsafe { self.bytes.get().cast::<u8>().add((old + align) & !align) },
-            Err(_) => core::ptr::null_mut(),
-        }
+#[cfg(not(feature = "browser"))]
+mod arena {
+    use super::*;
+    const CAPACITY: usize = 3 * 1024 * 1024;
+    #[repr(C, align(4096))]
+    struct Heap {
+        bytes: UnsafeCell<[u8; CAPACITY]>,
+        next: AtomicUsize,
     }
-    unsafe fn dealloc(&self, _: *mut u8, _: Layout) {}
+    unsafe impl Sync for Heap {}
+    unsafe impl GlobalAlloc for Heap {
+        unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
+            if layout.align() > 4096 {
+                return core::ptr::null_mut();
+            }
+            let align = layout.align() - 1;
+            match self
+                .next
+                .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |old| {
+                    ((old + align) & !align)
+                        .checked_add(layout.size())
+                        .filter(|end| *end <= CAPACITY)
+                }) {
+                Ok(old) => unsafe { self.bytes.get().cast::<u8>().add((old + align) & !align) },
+                Err(_) => core::ptr::null_mut(),
+            }
+        }
+        unsafe fn dealloc(&self, _: *mut u8, _: Layout) {}
+    }
+    // This single-request program frees its entire arena at process exit.
+    #[global_allocator]
+    static ARENA: Heap = Heap {
+        bytes: UnsafeCell::new([0; CAPACITY]),
+        next: AtomicUsize::new(0),
+    };
 }
-// This single-request program frees its entire arena at process exit.
-#[global_allocator]
-static ARENA: Heap = Heap {
-    bytes: UnsafeCell::new([0; CAPACITY]),
-    next: AtomicUsize::new(0),
-};
 #[derive(Debug)]
 pub(super) struct BootClock;
 impl TimeProvider for BootClock {

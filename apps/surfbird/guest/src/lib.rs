@@ -6,8 +6,14 @@
 pub mod dns_answer;
 #[cfg(any(test, feature = "https-probe"))]
 pub mod https_prefix;
-#[cfg(any(test, feature = "gateway"))]
-pub mod article;
+#[cfg(any(test, feature = "browser"))]
+extern crate alloc;
+#[cfg(any(test, feature = "browser"))]
+pub mod address;
+#[cfg(any(test, feature = "browser"))]
+pub mod reader;
+#[cfg(any(test, feature = "browser"))]
+pub mod response;
 mod href;
 pub mod history;
 pub mod layout;
