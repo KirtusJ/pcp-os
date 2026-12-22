@@ -5,6 +5,7 @@ edition = "2021"
 rust-version = "1.91"
 publish = false
 description = "A shared human and machine HTML reader browser"
+default-run = "surfbird"
 
 [dependencies]
 ego-tree = "0.10"

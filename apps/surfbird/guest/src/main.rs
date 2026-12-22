@@ -1,14 +1,18 @@
 #![no_std]
 #![no_main]
+// The HTTPS builds do not use the fixture reader in this file.
+#![cfg_attr(feature = "https-probe", allow(dead_code))]
 
 use pcp_game_guest::{exit, ink::Frame, log, sleep_us, time_us, Display};
+#[cfg(feature = "browser")]
+mod web;
 #[cfg(feature = "https-probe")]
 mod https;
 #[cfg(feature = "local-media")]
 mod local_media;
 #[cfg(feature = "tcp-ip")]
 mod tcp;
-#[cfg(feature = "https-probe")]
+#[cfg(all(feature = "https-probe", not(feature = "browser")))]
 mod watch_view;
 mod page_text;
 const ORIGIN_HOST: &str = "fixture.test";
@@ -217,8 +221,10 @@ fn browse() -> Result<(), &'static str> {
     browse_pages(&mut (fd as usize))
 }
 
-#[cfg(feature = "tcp-ip")]
+#[cfg(all(feature = "tcp-ip", not(feature = "browser")))]
 use tcp::browse;
+#[cfg(feature = "browser")]
+use web::browse;
 
 enum Navigation {
     Back,

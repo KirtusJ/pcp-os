@@ -15,6 +15,7 @@ pcp-game-guest = { path = "../../../store/native/guest" }
 smoltcp = { version = "0.14", optional = true, default-features = false, features = ["medium-ethernet", "proto-ipv4", "socket-tcp"] }
 rustls = { version = "0.23.46", optional = true, default-features = false }
 rustls-rustcrypto = { version = "=0.1.0-pre.0", optional = true, default-features = false, features = ["alloc"] }
+linked_list_allocator = { version = "0.10", optional = true, default-features = false }
 webpki-roots = { version = "1.0.12", optional = true }
 
 [dev-dependencies]
@@ -26,6 +27,7 @@ tcp-ip = ["dep:smoltcp"]
 probe-ethernet-modes = ["tcp-ip"]
 dns = ["tcp-ip", "smoltcp/socket-udp", "smoltcp/proto-dns"]
 https-probe = ["tcp-ip", "smoltcp/socket-dns", "dep:rustls", "dep:rustls-rustcrypto", "dep:webpki-roots"]
+browser = ["https-probe", "dep:linked_list_allocator"]
 
 [profile.release]
 panic = "abort"
