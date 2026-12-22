@@ -149,7 +149,9 @@ pub(super) fn browse() -> Result<(), &'static str> {
         a.push(IpCidr::new(IpAddress::v4(10, 0, 2, 15), 24))
             .unwrap()
     });
-    #[cfg(feature = "https-probe")]
+    #[cfg(feature = "gateway")]
+    let destination = smoltcp::wire::Ipv4Address::from(super::gateway::ADDRESS);
+    #[cfg(all(feature = "https-probe", not(feature = "gateway")))]
     let destination = {
         iface
             .routes_mut()
@@ -195,7 +197,9 @@ pub(super) fn browse() -> Result<(), &'static str> {
         }
     }
     pcp_game_guest::log(b"SURFBIRD TCP established\n");
-    #[cfg(feature = "https-probe")]
+    #[cfg(feature = "gateway")]
+    let result = super::gateway::visit(&mut conn);
+    #[cfg(all(feature = "https-probe", not(feature = "gateway")))]
     let result = super::https::watch(&mut conn);
     #[cfg(not(feature = "https-probe"))]
     let result = browse_pages(&mut conn);
@@ -211,7 +215,12 @@ pub(super) fn browse() -> Result<(), &'static str> {
         }
         sleep_us(1000);
     }
-    #[cfg(feature = "https-probe")]
+    #[cfg(feature = "gateway")]
+    {
+        super::gateway::show(&result?);
+        Ok(())
+    }
+    #[cfg(all(feature = "https-probe", not(feature = "gateway")))]
     {
         if let Some(document) = result? {
             super::watch_view::show(&document);
@@ -222,7 +231,7 @@ pub(super) fn browse() -> Result<(), &'static str> {
     result
 }
 
-#[cfg(feature = "https-probe")]
+#[cfg(all(feature = "https-probe", not(feature = "gateway")))]
 fn resolve_https(
     device: &mut Ethernet,
     iface: &mut Interface,

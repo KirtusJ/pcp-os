@@ -6,6 +6,8 @@
 pub mod dns_answer;
 #[cfg(any(test, feature = "https-probe"))]
 pub mod https_prefix;
+#[cfg(any(test, feature = "gateway"))]
+pub mod article;
 mod href;
 pub mod history;
 pub mod layout;

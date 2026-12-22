@@ -40,7 +40,7 @@ impl ActiveKeyExchange for Active {
     }
 }
 
-pub(super) fn restrict(provider: &mut CryptoProvider) -> Result<(), &'static str> {
+pub(crate) fn restrict(provider: &mut CryptoProvider) -> Result<(), &'static str> {
     let group = provider
         .kx_groups
         .iter()

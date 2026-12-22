@@ -26,6 +26,7 @@ tcp-ip = ["dep:smoltcp"]
 probe-ethernet-modes = ["tcp-ip"]
 dns = ["tcp-ip", "smoltcp/socket-udp", "smoltcp/proto-dns"]
 https-probe = ["tcp-ip", "smoltcp/socket-dns", "dep:rustls", "dep:rustls-rustcrypto", "dep:webpki-roots"]
+gateway = ["https-probe"]
 
 [profile.release]
 panic = "abort"

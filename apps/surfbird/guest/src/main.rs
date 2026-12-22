@@ -2,13 +2,16 @@
 #![no_main]
 
 use pcp_game_guest::{exit, ink::Frame, log, sleep_us, time_us, Display};
+#[cfg(feature = "gateway")]
+mod gateway;
 #[cfg(feature = "https-probe")]
+#[cfg_attr(feature = "gateway", allow(dead_code))]
 mod https;
 #[cfg(feature = "local-media")]
 mod local_media;
 #[cfg(feature = "tcp-ip")]
 mod tcp;
-#[cfg(feature = "https-probe")]
+#[cfg(all(feature = "https-probe", not(feature = "gateway")))]
 mod watch_view;
 mod page_text;
 const ORIGIN_HOST: &str = "fixture.test";

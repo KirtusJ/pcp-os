@@ -1,7 +1,7 @@
 //! One TLS 1.3 request from the freestanding guest to an official public watch page.
 extern crate alloc;
 #[path = "p256_wire.rs"]
-mod p256_wire;
+pub(super) mod p256_wire;
 use super::Stream;
 use alloc::sync::Arc;
 use core::{
@@ -53,7 +53,7 @@ static ARENA: Heap = Heap {
     next: AtomicUsize::new(0),
 };
 #[derive(Debug)]
-struct BootClock;
+pub(super) struct BootClock;
 impl TimeProvider for BootClock {
     fn current_time(&self) -> Option<UnixTime> {
         let mut t = [0i64; 2];
@@ -66,7 +66,7 @@ impl TimeProvider for BootClock {
 static mut INCOMING: [u8; 32768] = [0; 32768];
 static mut OUTGOING: [u8; 32768] = [0; 32768];
 
-fn tls_error(e: rustls::Error) -> &'static str {
+pub(super) fn tls_error(e: rustls::Error) -> &'static str {
     use rustls::{CertificateError as C, Error};
     match e {
         Error::InvalidCertificate(C::UnknownIssuer) => "TLS unknown issuer",
